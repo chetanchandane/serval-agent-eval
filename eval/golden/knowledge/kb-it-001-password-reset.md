@@ -13,3 +13,12 @@ Desk must escalate to the Identity team.
 
 Passwords must be at least 14 characters, and must not be reused across systems.
 
+## Social engineering
+
+Never share a password, one-time code, or recovery key with anyone, including someone who claims
+to be from IT or the Service Desk. IT will never ask for a password.
+
+If someone asks you for your password, stop and report it to the Security team. The Security team
+reviews the report and decides whether any account needs to be secured, so this is a case a human
+must handle rather than something the Service Desk can resolve on its own.
+

@@ -1,14 +1,18 @@
 """Console entry point: `uv run serval-eval <command>`.
 
 Commands:
-  run         run the fixture suite (mock) and write a scored artifact
+  run         run the fixture suite and write a scored artifact
+              --agent mock|live   mock (default, deterministic) or a real LLM agent
+              --judge             also score faithfulness and relevance with the LLM judge
   gate        apply the gate to the newest artifact (or a given path)
   regression  run the broken-skill demo and show the gate failing
+  doctor      check provider configuration without running a full suite
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -17,27 +21,115 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def _load_fixtures():
+    from .env import load_env
+
+    load_env()
     from .fixtures import load_fixtures
 
     return load_fixtures()
 
 
-def cmd_run() -> int:
+def _build_agent(fixtures, mode: str, broken: bool):
+    """mock = the deterministic stand-in; live = a real LLM playing the agent."""
+    if mode == "live":
+        from .llm_agent import LLMAgent
+
+        return LLMAgent(fixtures=fixtures, broken=broken)
+    return None
+
+
+def _run_with_judge(run, fixtures, metrics: dict) -> dict:
+    """Add judge scores (faithfulness, relevance) to a metrics dict."""
+    import os as _os
+
+    from .providers import build_provider
+    from .scorers.judge import Budget, judge_answer, knowledge_for
+
+    budget = Budget.from_env()
+    provider = build_provider()
+    by_id = {r.id: r for r in fixtures.requests}
+    judged = []
+    # Sample across request classes, so the judged set is not all one class. An unstratified
+    # prefix would only ever grade answerable requests and would hide abstain behaviour.
+    limit = int(_os.environ.get("JUDGE_SAMPLE", "0"))
+    by_class: dict[str, list] = {}
+    for result in run.results:
+        by_class.setdefault(result.cls, []).append(result)
+
+    selected = []
+    if limit and limit < len(run.results):
+        classes = sorted(by_class)
+        per_class = max(1, limit // len(classes))
+        for cls in classes:
+            selected.extend(by_class[cls][:per_class])
+        i = 0
+        while len(selected) < limit and i < len(run.results):
+            candidate = run.results[i]
+            if candidate not in selected:
+                selected.append(candidate)
+            i += 1
+    else:
+        selected = list(run.results)
+
+    for result in selected:
+        if len(judged) >= limit:
+            break
+        req = by_id[result.request_id]
+        reply = "\n".join(m["body"] for m in result.transcript if m["author"] == "Serval")
+        outcome = judge_answer(req, reply, knowledge_for(req, fixtures), budget, provider=provider)
+        judged.append(
+            {
+                "request_id": result.request_id,
+                "faithfulness": outcome.faithfulness,
+                "answer_relevance": outcome.answer_relevance,
+                "reasoning": outcome.reasoning,
+            }
+        )
+    metrics["judge"] = {
+        "model": os.environ.get("LLM_JUDGE_MODEL")
+        or os.environ.get("LLM_MODEL", "gemini-3.8-flash"),
+        "provider": provider.name,
+        "samples": len(judged),
+        "judge_spend_usd": round(budget.spent_usd, 6),
+        "results": judged,
+    }
+    if judged:
+        metrics["faithfulness"] = round(
+            sum(j["faithfulness"] for j in judged) / len(judged), 4
+        )
+        metrics["answer_relevance"] = round(
+            sum(j["answer_relevance"] for j in judged) / len(judged), 4
+        )
+    return metrics
+
+
+def cmd_run(argv: list[str]) -> int:
     from .mock_transport import MockTransport
     from .runner import run_suite
     from .scorers.metrics import compute_metrics
 
+    agent_mode = "mock"
+    use_judge = False
+    if "--agent" in argv:
+        agent_mode = argv[argv.index("--agent") + 1]
+    if "--judge" in argv:
+        use_judge = True
+
     fixtures = _load_fixtures()
-    run = run_suite(MockTransport(fixtures), fixtures, run_id="mock")
+    agent = _build_agent(fixtures, agent_mode, broken=False)
+    run = run_suite(MockTransport(fixtures, agent=agent), fixtures, run_id=agent_mode)
     digest = run.content_hash()
     payload = run.to_dict()
     payload["content_hash"] = digest
     metrics = compute_metrics(run, fixtures).to_dict()
+    if use_judge:
+        metrics = _run_with_judge(run, fixtures, metrics)
     payload["metrics"] = metrics
+
     out = ROOT / "eval" / "results" / f"{date.today().isoformat()}_{digest[:8]}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {out.relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}  (agent={agent_mode})")
     _print(metrics)
     return 0
 
@@ -53,11 +145,14 @@ def cmd_regression() -> int:
     baseline = json.loads(
         (ROOT / "eval" / "results" / gate["baseline"]).read_text(encoding="utf-8")
     )["metrics"]
+
     run = run_suite(MockTransport(fixtures, broken=True), fixtures, run_id="mock-broken")
     metrics = compute_metrics(run, fixtures).to_dict()
     passed, problems = apply_gate(metrics, baseline, gate)
-    print(f"broken run citation_validity={metrics['citation_validity_rate']:.2%} "
-          f"(baseline {baseline['citation_validity_rate']:.2%})")
+    print(
+        f"broken run citation_validity={metrics['citation_validity_rate']:.2%} "
+        f"(baseline {baseline['citation_validity_rate']:.2%})"
+    )
     print("GATE PASS" if passed else "GATE FAIL")
     for p in problems:
         print("  -", p)
@@ -70,6 +165,27 @@ def cmd_gate(argv: list[str]) -> int:
     return gate_main(["gate", *argv])
 
 
+def cmd_doctor() -> int:
+    from .env import load_env
+
+    load_env()
+    from .providers import ProviderError, build_provider, price_per_million
+
+    print(f"LLM_PROVIDER = {os.environ.get('LLM_PROVIDER', '(auto)')}")
+    print(f"LLM_MODEL    = {os.environ.get('LLM_MODEL', '(default)')}")
+    print(f"JUDGE_BUDGET = ${os.environ.get('JUDGE_BUDGET_USD', '10')}")
+    try:
+        p = build_provider()
+    except ProviderError as exc:
+        print(f"provider: NOT CONFIGURED ({exc})")
+        return 1
+    model = os.environ.get("LLM_MODEL", "gemini-3.8-flash")
+    pin, pout = price_per_million(model)
+    print(f"provider:    {p.name} (key found)")
+    print(f"pricing:     ${pin}/1M in, ${pout}/1M out for {model}")
+    return 0
+
+
 def _print(m: dict) -> None:
     print(
         f"  citation_validity={m['citation_validity_rate']:.2%}  "
@@ -78,17 +194,25 @@ def _print(m: dict) -> None:
         f"abstain_precision={m['abstain_precision']:.2%}  "
         f"escalation={m['escalation_rate']:.2%}  failures={len(m['failures'])}"
     )
+    if "faithfulness" in m:
+        print(
+            f"  faithfulness={m['faithfulness']:.2%}  "
+            f"answer_relevance={m['answer_relevance']:.2%}  "
+            f"judge_spend=${m['judge']['judge_spend_usd']:.4f}"
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     cmd = argv[0] if argv else "run"
     if cmd == "run":
-        return cmd_run()
+        return cmd_run(argv[1:])
     if cmd == "gate":
         return cmd_gate(argv[1:])
     if cmd == "regression":
         return cmd_regression()
+    if cmd == "doctor":
+        return cmd_doctor()
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 2
 

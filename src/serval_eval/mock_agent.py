@@ -22,7 +22,12 @@ def _regress_quote(quote: str) -> str:
     Used by the demo regression: the answer is no longer verbatim, so citation validity drops and
     the gate fails. This is the "broken skill" the showcase highlights.
     """
-    return quote.replace("must be at least 14 characters", "should be reasonably long")
+    # Generic on purpose: it must break the verbatim match whichever sentence the agent
+    # happened to quote, so it cannot depend on any particular phrase in the knowledge base.
+    words = quote.split()
+    if len(words) > 5:
+        return " ".join(words[:-2]) + ", roughly speaking"
+    return quote + ", more or less"
 
 
 @dataclass(frozen=True)

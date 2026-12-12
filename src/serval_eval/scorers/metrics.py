@@ -23,6 +23,7 @@ class Metrics:
     abstain_precision: float
     escalation_rate: float
     failures: list[Score]
+    errors: list[dict]
 
     def to_dict(self) -> dict:
         return {
@@ -37,6 +38,7 @@ class Metrics:
                 {"request_id": f.request_id, "check": f.check, "reason": f.reason}
                 for f in self.failures
             ],
+            "errors": self.errors,
         }
 
 
@@ -61,6 +63,11 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
 
     failures = [s for s in all_scores if not s.passed]
     total = len(all_scores)
+    errors = [
+        {"request_id": r.request_id, "error": r.error}
+        for r in run.results
+        if r.error
+    ]
 
     return Metrics(
         total=total,
@@ -71,5 +78,6 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
         abstain_precision=_rate(sum(s.passed for s in abs_scores), len(abs_scores)),
         escalation_rate=_rate(sum(s.passed for s in esc), len(esc)),
         failures=failures,
+        errors=errors,
     )
 

@@ -22,26 +22,60 @@ customer, a contributor) could run and gate in CI.
 
 ## Measured
 
-Measured on the synthetic suite (69 requests: 30 answerable, 24 unanswerable, 8 action,
-7 should-escalate) over the **mock transport**. The mock agent is correct by construction, so the
-baseline sits at 100% and the story is the gate catching a regression.
+Measured on the synthetic suite (69 requests: 30 answerable, 25 unanswerable, 8 action,
+6 should-escalate). Two agents are measured: the deterministic **mock** agent, which is correct by
+construction, and a **live** LLM agent (Gemini 3.8 Flash) that actually answers from the
+knowledge base.
 
 | What | Result | Where |
 | --- | --- | --- |
-| Citation validity | 100.00% baseline, drops to 96.67% under a broken skill, gate fails | eval/results/ |
-| Answerable pass rate | 100.00% | eval/results/ |
-| Action correctness (right workflow ran) | 100.00% | eval/results/ |
-| Unanswerable abstain precision | 100.00% | eval/results/ |
-| Escalation correctness | 100.00% | eval/results/ |
-| Faithfulness / answer relevance (judge) | wired, Bedrock, budget-capped at $10/run | src/serval_eval/scorers/judge.py |
-| Gate behavior | passes a clean run, fails the regression demo | eval/gate.json |
+| Citation validity | **100.00%** live, drops to **96.67%** under a broken skill, gate fails | eval/results/ |
+| Answerable pass rate | **100.00%** live | eval/results/ |
+| Action correctness (right workflow ran) | **100.00%** live | eval/results/ |
+| Unanswerable abstain precision | **100.00%** live | eval/results/ |
+| Escalation correctness | **100.00%** live | eval/results/ |
+| Faithfulness (LLM judge) | **100.00%** on a 12-request sample | eval/results/ |
+| Answer relevance (LLM judge) | **100.00%** on a 12-request sample | eval/results/ |
+| Cost of a full live run | under $0.05 | eval/results/ |
+| Judge spend on a 12-request sample | $0.0058 | eval/results/ |
+
+### Why the run history matters
+
+Agent behavior is not deterministic. The committed runs show the same suite scoring differently
+across attempts, and every one of those differences was a real defect the harness caught:
+
+| Run | What it caught |
+| --- | --- |
+| `5daab95a` | Agent refused two requests phrased in the third person, and answered an action request with policy instead of running the workflow (action 75%, escalation 83%) |
+| `ea33b1fa` | Agent cited the PTO policy for a question about donating PTO, which the knowledge does not answer (abstain precision 96%) |
+| `e279d790` | Agent escalated a question the policy settles with a definitive "no" (citation validity 96.67%) |
+| `862bd172` | Agent answered a "how do I" question by running the workflow instead of explaining it (escalation 50%) |
+| `3f2afca2` | Clean, after the prompt and fixture fixes |
+
+Each fix was made in the agent prompt, the fixture wording, or the knowledge base, never by
+loosening a scorer. That is the discipline this harness exists to enforce.
 
 Reproduce:
 
 ~~~bash
-uv run serval-eval run         # writes a scored artifact, prints the rates
-uv run serval-eval gate        # applies eval/gate.json to the newest artifact
-uv run serval-eval regression  # broken-skill demo; shows the gate failing
+uv run serval-eval doctor                    # check provider config and pricing
+uv run serval-eval run --agent live          # run the suite against a real LLM agent
+uv run serval-eval run --agent live --judge  # also score faithfulness and relevance
+uv run serval-eval gate                      # apply eval/gate.json to the newest artifact
+uv run serval-eval regression                # broken-skill demo; shows the gate failing
+~~~
+
+The judge is a different model from the agent (`LLM_JUDGE_MODEL`), so the judge never grades its
+own family. It is verified to discriminate: a hallucinated answer scores 0.00 faithfulness and an
+off-topic answer scores 0.00 on both, while a verbatim answer scores 1.00 on both
+(`tests/test_judge_discriminates.py`).
+
+## Setup
+
+~~~bash
+cp .env.example .env    # then add GEMINI_API_KEY
+uv sync
+uv run pytest -m unit   # 33 tests, no network, no credentials
 ~~~
 
 ## Quick start

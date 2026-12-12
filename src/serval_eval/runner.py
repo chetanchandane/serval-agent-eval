@@ -27,6 +27,7 @@ class RequestResult:
     transcript: list[dict]
     citations: list[dict]
     workflow_runs: list[dict]
+    error: str | None = None
 
 
 @dataclass
@@ -69,11 +70,26 @@ def run_request(transport: Transport, req: FixtureRequest) -> RequestResult:
     ).body
     ticket_id = ticket["ticket_id"]
 
-    transport.request(
-        "POST",
-        f"/v2/tickets/{ticket_id}/trigger-agent",
-        json={"fixture_request_id": req.id},
-    )
+    try:
+        transport.request(
+            "POST",
+            f"/v2/tickets/{ticket_id}/trigger-agent",
+            json={"fixture_request_id": req.id},
+        )
+    except Exception as exc:  # noqa: BLE001 - one bad request must not kill the run
+        # A failed request is a scored failure, not a crash. The scorers treat a missing
+        # transcript as "the agent did not resolve it".
+        return RequestResult(
+            request_id=req.id,
+            cls=req.cls,
+            request=req.request,
+            ticket_id=ticket_id,
+            ticket_status="open",
+            transcript=[],
+            citations=[],
+            workflow_runs=[],
+            error=f"{type(exc).__name__}: {exc}",
+        )
     ticket = transport.request("GET", f"/v2/tickets/{ticket_id}").body
 
     transcript = transport.request(

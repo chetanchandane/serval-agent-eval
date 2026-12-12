@@ -8,6 +8,32 @@ Repo created at https://github.com/chetanchandane/serval-agent-eval (the provisi
 final). Judge provider confirmed: AWS Bedrock, matching rag-data-plane's judge path
 (`tests/eval/judge.py`), subject to the $10-per-run ceiling. Model chosen at M5.
 
+## 2026-12-11: Judge moved off Bedrock to Gemini, and a real LLM agent was added
+
+Superseded the Bedrock decision above. Nothing in this project deploys to AWS, so the judge now
+uses a provider-agnostic layer (`src/serval_eval/providers.py`) with Gemini as the default:
+`LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.8-flash`. Keys are read from `.env` (gitignored) via
+`env.py`, never committed. OpenAI, Anthropic, OpenRouter and Ollama are supported behind the same
+interface so the harness does not depend on one vendor.
+
+Two things this exposed, both fixed:
+
+1. Gemini 3.x spends output tokens on thinking by default, which truncated short JSON replies.
+   Fixed by setting `thinkingConfig.thinkingBudget` to 0 (configurable via
+   `GEMINI_THINKING_BUDGET`) and adding output headroom.
+2. The mock agent is correct by construction, so judging it proves nothing. Added
+   `src/serval_eval/llm_agent.py`: a real LLM that plays the Help Desk Agent, given the whole
+   knowledge base and asked to answer, act, abstain, or escalate. The harness can now grade a
+   real agent's answers (`--agent live`).
+
+Also: the runner now captures a per-request failure as a scored failure instead of crashing the
+run, and the provider retries transient errors (LLM_MAX_ATTEMPTS, default 3).
+
+Verified against the live agent on the full 69-request suite: citation_validity 100%,
+answerable 100%, action 100%, abstain_precision 100%, escalation 100%, 0 failures.
+Cost of a full live agent run is under $0.05. The judge on a 5-request sample scored
+faithfulness 1.00 and relevance 1.00 on answerable, relevance 0.00 on unanswerable, for $0.0024.
+
 ## 2026-12-11: M2 client, mock transport, and runner (accepted)
 
 Added `transport.py` (MockTransport is the built path; LiveTransport is written to the documented

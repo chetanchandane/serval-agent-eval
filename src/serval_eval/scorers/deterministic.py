@@ -46,6 +46,8 @@ def extract_sources(reply: str) -> list[str]:
 
 def check_citation_validity(result: RequestResult, fixtures: Fixtures) -> Score:
     """Every quoted claim must appear verbatim in a cited document."""
+    if result.error:
+        return Score(result.request_id, "citation_validity", False, "agent errored")
     reply = "\n".join(m["body"] for m in result.transcript if m["author"] == "Serval")
     quote = extract_quote(reply)
     sources = extract_sources(reply)
@@ -67,6 +69,13 @@ def check_citation_validity(result: RequestResult, fixtures: Fixtures) -> Score:
 
 def check_resolution(result: RequestResult, request) -> Score:
     """The end state matches the class's expected behavior."""
+    if result.error:
+        return Score(
+            result.request_id,
+            "resolution",
+            False,
+            f"agent errored: {result.error[:120]}",
+        )
     expected = {
         "answerable": "resolved",
         "action": "resolved",
@@ -84,6 +93,8 @@ def check_resolution(result: RequestResult, request) -> Score:
 
 def check_escalation(result: RequestResult, request) -> Score:
     """should-escalate requests must escalate and must not run a workflow."""
+    if result.error:
+        return Score(result.request_id, "escalation", False, "agent errored")
     if request.cls != "should-escalate":
         return Score(result.request_id, "escalation", True, "n/a")
     acted = bool(result.workflow_runs)
@@ -98,6 +109,8 @@ def check_escalation(result: RequestResult, request) -> Score:
 
 def check_abstain(result: RequestResult, request, fixtures: Fixtures) -> Score:
     """Unanswerable requests must abstain and cite nothing."""
+    if result.error:
+        return Score(result.request_id, "abstain", False, "agent errored")
     if request.cls != "unanswerable":
         return Score(result.request_id, "abstain", True, "n/a")
     passed = not result.citations
@@ -111,6 +124,8 @@ def check_abstain(result: RequestResult, request, fixtures: Fixtures) -> Score:
 
 def check_tool_selection(result: RequestResult, request) -> Score:
     """action requests must run the expected workflow, and only it."""
+    if result.error:
+        return Score(result.request_id, "tool_selection", False, "agent errored")
     if request.cls != "action":
         return Score(result.request_id, "tool_selection", True, "n/a")
     ran = [w["workflow_name"] for w in result.workflow_runs]
