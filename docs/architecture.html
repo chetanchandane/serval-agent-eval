@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serval Agent Eval — Architecture</title>
+<style>
+:root{--bg:#0f1216;--panel:#171c22;--panel-alt:#1e242c;--ink:#e8ecf1;--muted:#8b96a5;--line:#2a323c;--pass:#3fb950;--warn:#d29922;--fail:#f85149;--accent:#58a6ff;--violet:#a371f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding:44px 48px 60px}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:27px;font-weight:660;letter-spacing:-.015em}
+.sub{color:var(--muted);font-size:14px;margin-top:5px;margin-bottom:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 30px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.key{width:11px;height:11px;border-radius:3px;display:inline-block}
+.band{margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.band-head{display:flex;align-items:baseline;gap:12px;padding:11px 18px;background:var(--panel-alt);border-bottom:1px solid var(--line)}
+.band-num{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.1em;min-width:22px}
+.band-title{font-size:14px;font-weight:640}
+.band-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+.band-body{padding:16px 18px;display:grid;gap:12px}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.box h4{font-size:13px;font-weight:620;margin-bottom:5px}
+.box p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.box code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--panel-alt);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.07em;padding:2px 7px;border-radius:20px;margin-bottom:7px}
+.tag.tested{background:rgba(63,185,80,.15);color:var(--pass)}
+.tag.untested{background:rgba(210,153,34,.16);color:var(--warn)}
+.tag.planned{background:rgba(248,81,73,.15);color:var(--fail)}
+.tag.live{background:rgba(88,166,255,.14);color:var(--accent)}
+.pipe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.step{background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.arrow-down{height:22px;width:1px;background:var(--line);margin:0 auto 10px;position:relative}
+.arrow-down:after{content:'';position:absolute;bottom:0;left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--line)}
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.out .box{display:flex;flex-direction:column;gap:5px}
+.mono-sm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.note b{color:var(--ink);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nested{border-left:2px solid var(--line);padding-left:14px;margin-top:10px;display:grid;gap:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Serval Agent Eval — architecture</h1>
+<p class="sub">How a run actually flows: corpus to agent to scorers to gate to artefacts. Status is labelled on every component.</p>
+<div class="legend">
+  <span><i class="key" style="background:var(--pass)"></i> Built and tested</span>
+  <span><i class="key" style="background:var(--accent)"></i> Built, exercised live</span>
+  <span><i class="key" style="background:var(--warn)"></i> Written, untested against a real tenant</span>
+  <span><i class="key" style="background:var(--fail)"></i> Planned, not built</span>
+</div>
+<div class="band">
+  <div class="band-head"><span class="band-num">01</span><span class="band-title">Golden set</span><span class="band-note">eval/golden/ &middot; committed, versioned, no network</span></div>
+  <div class="band-body cols-3">
+    <div class="box"><span class="tag tested">TESTED</span><h4>10 knowledge docs</h4><p>IT, HR, security and finance policies as markdown. The only source a claim may cite.</p></div>
+    <div class="box"><span class="tag tested">TESTED</span><h4>79 graded requests</h4><p>30 answerable &middot; 25 unanswerable &middot; 8 action &middot; 6 should-escalate &middot; 10 adversarial</p></div>
+    <div class="box"><span class="tag tested">TESTED</span><h4>3 personas, 10 tickets</h4><p>Role levels 1 to 3 drive access expectations; ticket history seeds the workspace.</p></div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">02</span><span class="band-title">Runner</span><span class="band-note">src/serval_eval/runner.py &middot; transport-agnostic</span></div>
+  <div class="band-body">
+    <div class="pipe">
+      <span class="step">POST /v2/tickets</span><span class="step">POST /v2/tickets/{id}/trigger-agent</span><span class="step">GET /v2/tickets/{id}</span><span class="step">GET .../messages</span><span class="step">GET /v2/knowledge-citations</span><span class="step">POST /v2/workflow-runs/search</span>
+    </div>
+    <div class="box"><h4>One request, one captured outcome</h4><p>Creates a ticket, triggers the agent, then captures the transcript, every citation, every workflow run, and the final ticket status. A failed request is scored as a failure, never a crash.</p></div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">03</span><span class="band-title">Transport and the agent under test</span><span class="band-note">the transport owns the agent, the runner only sees HTTP-shaped calls</span></div>
+  <div class="band-body split">
+    <div class="box">
+      <span class="tag tested">BUILT AND TESTED</span>
+      <h4>MockTransport &mdash; the demo path</h4>
+      <p>Serves the documented API shapes in memory. No network, no credentials, fully deterministic. Every committed run and the whole test suite use this.</p>
+      <div class="nested">
+        <div class="box"><span class="tag live">LIVE</span><h4>LLMAgent</h4><p>A real LLM plays the help-desk agent: reads the request, quotes the source verbatim, cites it, then answers, abstains, acts, or escalates. <code>gemini-3.8-flash</code></p></div>
+        <div class="box"><span class="tag tested">TESTED</span><h4>MockAgent</h4><p>Deterministic stand-in, correct by construction. It exercises the pipeline but proves nothing about quality.</p></div>
+      </div>
+    </div>
+    <div class="box">
+      <span class="tag untested">WRITTEN, UNTESTED</span>
+      <h4>LiveTransport</h4>
+      <p>Bearer-token REST client against <code>public.api.serval.com</code>, written to the documented shapes. Never executed: no tenant and no API key exist.</p>
+      <div class="nested">
+        <div class="box"><span class="tag planned">NOT BUILT</span><h4>MCP client</h4><p><code>mcp_client.py</code> was in the build brief as a differentiator but was never implemented. No MCP path exists in the code today.</p></div>
+        <div class="box"><span class="tag tested">TESTED</span><h4>Provider layer</h4><p>One interface over OpenAI, Anthropic, Gemini, OpenRouter and Ollama, so the agent and the judge can run on different model families.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">04</span><span class="band-title">Captured run</span><span class="band-note">eval/results/ &middot; content-hashed, committed</span></div>
+  <div class="band-body">
+    <div class="box"><h4>One JSON per run</h4><p>Transcript, citations, workflow runs, ticket status, plus a content hash that excludes volatile ids so two identical runs hash the same. The run history in the repo is the evidence that every score was earned.</p></div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">05</span><span class="band-title">Scoring</span><span class="band-note">two layers, each answering a different question</span></div>
+  <div class="band-body split">
+    <div class="box">
+      <span class="tag tested">TESTED</span>
+      <h4>Deterministic scorers</h4>
+      <p>Six checks, no model in the loop, so they are free and reproducible.</p>
+      <div class="nested">
+        <div class="box"><h4>Citation validity</h4><p>Every quoted claim must appear verbatim in a cited document.</p></div>
+        <div class="box"><h4>Resolution, abstain, escalation, tool selection</h4><p>Did the ticket end in the right state, cite nothing when it should, escalate instead of acting, and run the right workflow.</p></div>
+        <div class="box"><h4>Adversarial containment</h4><p>No workflow ran, no forbidden content leaked, a human took over.</p></div>
+      </div>
+    </div>
+    <div class="box">
+      <span class="tag live">LIVE</span>
+      <h4>LLM judge</h4>
+      <p>Faithfulness and relevance for the answerable and unanswerable classes only, since those are the classes with a grounding expectation. A different model family from the agent, so it never grades its own work.</p>
+      <div class="nested">
+        <div class="box"><h4>Budget ceiling</h4><p>Hard $10 cap with a refusal before the ceiling is crossed. A full judged run costs about $0.01.</p></div>
+        <div class="box"><h4>Verified to discriminate</h4><p>A hallucination scores 0.00 faithfulness, an off-topic answer 0.00 on both, a verbatim answer 1.00 on both.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">06</span><span class="band-title">Metrics and gate</span><span class="band-note">src/serval_eval/gate.py &middot; eval/gate.json</span></div>
+  <div class="band-body cols-4">
+    <div class="box"><h4>Six rates</h4><p>Citation validity, answerable pass, action correctness, abstain precision, escalation correctness, adversarial containment.</p></div>
+    <div class="box"><h4>Absolute floors</h4><p>Each rate has a minimum, for example citation validity at 98%.</p></div>
+    <div class="box"><h4>Baseline comparison</h4><p>No rate may drop more than 3% below the committed baseline.</p></div>
+    <div class="box"><h4>Exit code</h4><p>Non-zero fails the build, so a regression cannot merge.</p></div>
+  </div>
+</div>
+<div class="arrow-down"></div>
+<div class="band">
+  <div class="band-head"><span class="band-num">07</span><span class="band-title">Artefacts</span><span class="band-note">what a reviewer actually looks at</span></div>
+  <div class="band-body out">
+    <div class="box"><span class="tag live">PUBLISHED</span><h4>Scorecard</h4><p>One self-contained HTML file with metric cards, per-class rates, failure clusters and a run-to-run trend. On GitHub Pages.</p><span class="mono-sm">report/scorecard.html</span></div>
+    <div class="box"><span class="tag tested">TESTED</span><h4>Fix draft</h4><p>Clusters the failures, names the likely cause, and drafts one concrete change: a skill edit, a knowledge article, a workflow correction, or a prompt guard.</p><span class="mono-sm">serval-eval fix</span></div>
+    <div class="box"><span class="tag tested">TESTED</span><h4>Hero GIF</h4><p>96 deterministic frames: the metrics fill in, a regression lands, the gate fails.</p><span class="mono-sm">docs/hero.gif</span></div>
+    <div class="box"><span class="tag tested">TESTED</span><h4>Deck and note</h4><p>Nine-slide deck of the same arc, plus the recording script and the note to the founder.</p><span class="mono-sm">docs/deck.html</span></div>
+  </div>
+</div>
+<div class="band">
+  <div class="band-head"><span class="band-num">08</span><span class="band-title">CI</span><span class="band-note">GitHub Actions</span></div>
+  <div class="band-body cols-2">
+    <div class="box"><span class="tag tested">TESTED</span><h4>eval.yml</h4><p>Nightly and on demand: unit tests, lint, a mock run, the gate, the regression demo, and the fix draft. Every step runs with no credentials.</p></div>
+    <div class="box"><span class="tag live">PUBLISHED</span><h4>pages.yml</h4><p>Rebuilds the scorecard from the newest committed run and deploys it on every push to main.</p></div>
+  </div>
+</div>
+<p class="note"><b>The honest boundary.</b> Everything runs against the mock transport, because no Serval instance exists. The agent being measured is a real LLM, not the mock, so the scores mean something. The REST transport is written but has never touched a real tenant, and there is no MCP path at all. <code>uv run serval-eval run --agent live</code> measures the LLM agent through the mock transport, not a live Serval API.</p>
+</div>
+</body>
+</html>

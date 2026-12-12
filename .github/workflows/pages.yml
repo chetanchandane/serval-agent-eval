@@ -30,6 +30,8 @@ jobs:
           mkdir -p _site
           cp report/scorecard.html _site/index.html
           cp docs/hero.gif _site/hero.gif
+          cp docs/architecture.html _site/architecture.html
+          cp docs/deck.html _site/deck.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
