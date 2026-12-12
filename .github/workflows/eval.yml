@@ -22,4 +22,6 @@ jobs:
         run: uv run serval-eval gate
       - name: Prove the gate catches a regression
         run: uv run serval-eval regression
+      - name: Draft a fix from the regression
+        run: uv run serval-eval fix --demo
 

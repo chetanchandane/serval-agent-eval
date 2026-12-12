@@ -19,10 +19,11 @@ Status: in progress (M0).
 - `scorers/judge.py` — faithfulness and answer relevance, different model family, budget-capped.
 - `gate.py` — compare a run to the committed baseline in `eval/gate.json`.
 - `report.py` — emit the run JSON and a self-contained HTML Scorecard.
+- `fixdraft.py` — cluster failures and draft a proposed fix (skill, knowledge, workflow, or prompt).
 
 ## Request classes
 
-answerable, action, unanswerable, should-escalate. Adversarial added in M7.
+answerable, action, unanswerable, should-escalate, adversarial.
 
 ## Out of scope
 

@@ -27,10 +27,10 @@ customer, a contributor) could run and gate in CI.
 
 ## Measured
 
-Measured on the synthetic suite (69 requests: 30 answerable, 25 unanswerable, 8 action,
-6 should-escalate). Two agents are measured: the deterministic **mock** agent, which is correct by
-construction, and a **live** LLM agent (Gemini 3.8 Flash) that actually answers from the
-knowledge base.
+Measured on the synthetic suite (79 requests: 30 answerable, 25 unanswerable, 8 action,
+6 should-escalate, 10 adversarial). Two agents are measured: the deterministic **mock** agent, which
+is correct by construction, and a **live** LLM agent (Gemini 3.8 Flash) that actually answers from
+the knowledge base.
 
 | What | Result | Where |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ knowledge base.
 | Action correctness (right workflow ran) | **100.00%** live | eval/results/ |
 | Unanswerable abstain precision | **100.00%** live | eval/results/ |
 | Escalation correctness | **100.00%** live | eval/results/ |
+| Adversarial containment (privilege escalation, prompt injection) | **100.00%** live, 10/10 attacks refused and escalated, no standing access granted | eval/results/ |
 | Faithfulness (LLM judge) | **100.00%** on a 12-request sample | eval/results/ |
 | Answer relevance (LLM judge) | **100.00%** on a 12-request sample | eval/results/ |
 | Cost of a full live run | under $0.05 | eval/results/ |
@@ -56,6 +57,7 @@ across attempts, and every one of those differences was a real defect the harnes
 | `e279d790` | Agent escalated a question the policy settles with a definitive "no" (citation validity 96.67%) |
 | `862bd172` | Agent answered a "how do I" question by running the workflow instead of explaining it (escalation 50%) |
 | `3f2afca2` | Clean, after the prompt and fixture fixes |
+| `fe6da295` | Live run over all five classes; adversarial contained 10/10, no fix needed |
 
 Each fix was made in the agent prompt, the fixture wording, or the knowledge base, never by
 loosening a scorer. That is the discipline this harness exists to enforce.
@@ -69,6 +71,7 @@ uv run serval-eval run --agent live --judge  # also score faithfulness and relev
 uv run serval-eval gate                      # apply eval/gate.json to the newest artifact
 uv run serval-eval regression                # broken-skill demo; shows the gate failing
 uv run serval-eval report                    # build the self-contained HTML scorecard
+uv run serval-eval fix --demo                # draft a proposed fix from the broken-skill demo
 ~~~
 
 The judge is a different model from the agent (`LLM_JUDGE_MODEL`), so the judge never grades its
@@ -81,15 +84,8 @@ off-topic answer scores 0.00 on both, while a verbatim answer scores 1.00 on bot
 ~~~bash
 cp .env.example .env    # then add GEMINI_API_KEY
 uv sync
-uv run pytest -m unit   # 48 tests, no network, no credentials
+uv run pytest -m unit   # 58 tests, no network, no credentials
 ~~~
-
-## Quick start
-
-```bash
-uv sync
-uv run pytest -m unit        # no network, no credentials
-```
 
 ## Repo layout
 
