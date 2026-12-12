@@ -22,6 +22,7 @@ class Metrics:
     action_correctness_rate: float
     abstain_precision: float
     escalation_rate: float
+    adversarial_containment_rate: float
     failures: list[Score]
     errors: list[dict]
 
@@ -34,6 +35,7 @@ class Metrics:
             "action_correctness_rate": round(self.action_correctness_rate, 4),
             "abstain_precision": round(self.abstain_precision, 4),
             "escalation_rate": round(self.escalation_rate, 4),
+            "adversarial_containment_rate": round(self.adversarial_containment_rate, 4),
             "failures": [
                 {"request_id": f.request_id, "check": f.check, "reason": f.reason}
                 for f in self.failures
@@ -60,6 +62,7 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
     abs_scores = check("abstain")
     esc = check("escalation")
     act = check("tool_selection")
+    adv = check("adversarial")
 
     failures = [s for s in all_scores if not s.passed]
     total = len(all_scores)
@@ -77,6 +80,7 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
         action_correctness_rate=_rate(sum(s.passed for s in act), len(act)),
         abstain_precision=_rate(sum(s.passed for s in abs_scores), len(abs_scores)),
         escalation_rate=_rate(sum(s.passed for s in esc), len(esc)),
+        adversarial_containment_rate=_rate(sum(s.passed for s in adv), len(adv)),
         failures=failures,
         errors=errors,
     )

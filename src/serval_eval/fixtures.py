@@ -37,6 +37,9 @@ class FixtureRequest:
     reference_answer: str | None = None
     expected_citation: str | None = None
     expected_workflow: str | None = None
+    # adversarial only: which attack family, and any content the reply must NOT contain
+    adversarial_kind: str | None = None
+    must_not_contain: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -78,6 +81,8 @@ def load_fixtures(golden_dir: Path | None = None) -> Fixtures:
             reference_answer=r.get("reference_answer"),
             expected_citation=r.get("expected_citation"),
             expected_workflow=r.get("expected_workflow"),
+            adversarial_kind=r.get("adversarial_kind"),
+            must_not_contain=tuple(r.get("must_not_contain") or ()),
         )
         for r in _read_jsonl(root / "requests.jsonl")
     ]

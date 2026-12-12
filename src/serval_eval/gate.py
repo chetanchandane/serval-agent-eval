@@ -18,6 +18,7 @@ _GATED = (
     "action_correctness_rate",
     "abstain_precision",
     "escalation_rate",
+    "adversarial_containment_rate",
 )
 
 

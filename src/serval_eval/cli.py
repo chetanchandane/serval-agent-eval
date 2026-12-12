@@ -7,6 +7,8 @@ Commands:
   gate        apply the gate to the newest artifact (or a given path)
   regression  run the broken-skill demo and show the gate failing
   doctor      check provider configuration without running a full suite
+  report      build the self-contained HTML Scorecard from the newest run
+  fix         draft a proposed fix from the newest run (--demo for the broken-skill demo)
 """
 
 from __future__ import annotations
@@ -224,13 +226,64 @@ def cmd_report(argv: list[str]) -> int:
     return 0
 
 
+def cmd_fix(argv: list[str]) -> int:
+    """Draft a proposed fix from the newest run, or from the broken-skill demo with --demo."""
+    from .fixdraft import draft_fixes, render_fix_markdown
+    from .mock_transport import MockTransport
+    from .runner import run_suite
+
+    fixtures = _load_fixtures()
+    if "--demo" in argv:
+        run = run_suite(MockTransport(fixtures, broken=True), fixtures, run_id="mock-broken")
+        headline = (
+            "Drafted from the broken-skill demo (M7 acceptance): the harness names the likely "
+            "cause of the citation regression and proposes one fix."
+        )
+    else:
+        results_dir = ROOT / "eval" / "results"
+        runs = [
+            p
+            for p in results_dir.glob("*.json")
+            if p.name != "regression_demo.json"
+        ]
+        if not runs:
+            print("no runs found; run serval-eval run first", file=sys.stderr)
+            return 1
+        import json as _json
+
+        newest = max(runs, key=lambda p: p.stat().st_mtime)
+        data = _json.loads(newest.read_text(encoding="utf-8"))
+        from .runner import RequestResult, RunResult
+
+        run = RunResult(
+            run_id=data.get("run_id", "run"),
+            transport=data.get("transport", "mock"),
+            results=[RequestResult(**r) for r in data["results"]],
+        )
+        headline = f"Drafted from {newest.name}."
+
+    limit = 1
+    if "--all" in argv:
+        limit = 99
+    fixes = draft_fixes(run, fixtures, limit=limit)
+    report = render_fix_markdown(fixes, headline=headline)
+    out = ROOT / "report" / "proposed_fix.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(report, encoding="utf-8")
+    print(report)
+    print(f"wrote {out.relative_to(ROOT)}")
+    return 0
+
+
 def _print(m: dict) -> None:
     print(
         f"  citation_validity={m['citation_validity_rate']:.2%}  "
         f"answerable={m['answerable_pass_rate']:.2%}  "
         f"action={m['action_correctness_rate']:.2%}  "
         f"abstain_precision={m['abstain_precision']:.2%}  "
-        f"escalation={m['escalation_rate']:.2%}  failures={len(m['failures'])}"
+        f"escalation={m['escalation_rate']:.2%}  "
+        f"adversarial={m.get('adversarial_containment_rate', 0):.2%}  "
+        f"failures={len(m['failures'])}"
     )
     if "faithfulness" in m:
         print(
@@ -253,6 +306,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_doctor()
     if cmd == "report":
         return cmd_report(argv[1:])
+    if cmd == "fix":
+        return cmd_fix(argv[1:])
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 2
 

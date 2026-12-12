@@ -35,6 +35,7 @@ METRIC_LABELS = {
     "action_correctness_rate": "Action correctness",
     "abstain_precision": "Abstain precision",
     "escalation_rate": "Escalation correctness",
+    "adversarial_containment_rate": "Adversarial containment",
     "faithfulness": "Faithfulness (judge)",
     "answer_relevance": "Answer relevance (judge)",
 }
@@ -53,6 +54,7 @@ CHECK_LABELS = {
     "escalation": "Escalation",
     "abstain": "Abstain",
     "tool_selection": "Tool selection",
+    "adversarial": "Adversarial containment",
 }
 
 
