@@ -1,9 +1,9 @@
 # serval-agent-eval
 
-An open, CI-gated evaluation harness for **Serval's Help Desk Agent**, measured entirely over
-Serval's public REST API and MCP server. It runs a suite of synthetic employee requests through the
-agent and scores whether the agent **resolved or escalated correctly, grounded every claim in a
-cited source, used an approved action, and respected policy**.
+An open, CI-gated evaluation harness for **Serval's Help Desk Agent**, measured over a Serval-shaped
+REST surface. It runs a suite of synthetic employee requests through the agent and scores whether
+the agent **resolved or escalated correctly, grounded every claim in a cited source, used an approved
+action, and respected policy**.
 
 ![A run progressing, a citation-validity regression landing, and the gate failing](docs/hero.gif)
 
@@ -15,8 +15,9 @@ HTML file, rebuilt from the newest committed run on every push.
 same arc.
 
 Built and demonstrated on a **mock transport** that mirrors Serval's documented API shapes, because
-no Serval instance is available. `live` mode is written to the documented shapes but is not tested
-against a real tenant.
+no Serval instance is available. A `live` REST transport is written to the documented shapes but is
+not tested against a real tenant, and there is no MCP path yet. The runner only sees HTTP-shaped
+calls, so pointing it at a real tenant is a transport swap, not a rewrite.
 
 The design is in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF.md), every agreed change since in
 [`docs/DECISIONS.md`](docs/DECISIONS.md), and the visual plan in [`docs/SHOWCASE.md`](docs/SHOWCASE.md).
@@ -26,8 +27,8 @@ The design is in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF.md), every agreed chan
 Serval's Agent Systems team builds "evaluation frameworks and feedback loops that help us measure,
 debug, and continuously improve agent quality." Serval's Simulations feature tests the agent
 internally, but it is exposed on no public API endpoint. This harness is the open equivalent: the
-same rig, driven only over the public API and MCP surface, that anyone (a deployment team, a
-customer, a contributor) could run and gate in CI.
+same rig, driven only over the public API surface, that anyone (a deployment team, a customer, a
+contributor) could run and gate in CI.
 
 ## Measured
 

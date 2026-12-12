@@ -9,7 +9,9 @@ Status: in progress (M0).
 
 - `client.py` — thin REST client for `https://public.api.serval.com`. Auth via org- or
   workspace-scoped API key from the environment. Typed errors, bounded retries, no secrets in logs.
-- `mcp_client.py` — the MCP path, so at least one code path runs through the MCP server.
+- `mcp_client.py` — planned MCP path, so at least one code path can run through the MCP server.
+  Not built yet; no MCP path exists in the code. See `docs/architecture.html` for the status of
+  every component.
 - `mock` transport — serves the documented API shapes deterministically so the whole pipeline runs
   with no instance. The default demo path.
 - `runner.py` — create ticket, trigger agent, poll to completion, capture transcript and actions.

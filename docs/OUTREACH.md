@@ -7,9 +7,9 @@ file stays true to the harness.
 ## The one-line framing
 
 Agents drift when their skills or knowledge change, and in a regulated help desk a silent drift is
-the expensive kind. This is an open harness that measures help-desk agent quality over Serval's
-public API and MCP server, gates it in CI, contains adversarial requests, and drafts the fix when a
-check goes red.
+the expensive kind. This is an open harness that measures help-desk agent quality over a
+Serval-shaped REST surface, gates it in CI, contains adversarial requests, and drafts the fix when
+a check goes red.
 
 ## Numbers to cite (from committed runs)
 
@@ -35,7 +35,10 @@ broke is grounding.
 
 **0:25 The gap.** Serval's Simulations feature tests the agent internally, and it is exposed on no
 public API endpoint, so a deployment team or a customer cannot run it. I built the open equivalent,
-driven only over the public REST API and the MCP server, so anyone can run it and gate it in CI.
+driven over a Serval-shaped REST surface, so anyone can run it and gate it in CI. Be straight
+about the boundary: no Serval instance existed, so the demo runs on a mock transport that mirrors
+the documented shapes, and the transport seam is explicit, so pointing it at a real tenant is a
+swap rather than a rewrite.
 
 **0:50 What it measures.** Five request classes over 79 synthetic requests: answerable,
 unanswerable, action, should-escalate, and adversarial. Deterministic scorers cover citation
@@ -78,12 +81,20 @@ validity went from 90% to 98%.
 Hi Jake, your piece on the Automation Engineer stayed with me, the line that anyone can build now
 and building the right thing is still hard. I build multi-tenant retrieval and evaluation systems
 on AWS, and I took that discipline to Serval. I wrote an open evaluation harness for the Help Desk
-Agent. It runs over your public API and MCP server, scores resolution, grounding, escalation, and
+Agent. It runs over a Serval-shaped REST surface, scores resolution, grounding, escalation, and
 workflow selection, contains privilege-escalation and prompt-injection attempts, and gates the
 build in CI. When a check goes red it names the likely cause and drafts the fix. It catches a skill
 regression that drops citation validity from 100% to 96.67%. The repo and a two-minute demo are
 below. I would love to bring this evaluation rig, and the retrieval work behind it, to the Agent
 Systems team.
+
+## The honest boundary, stated once and never contradicted
+
+- No Serval instance, so every run uses a mock transport that mirrors the documented API shapes.
+- The agent being measured is a real LLM, not the mock. The mock is correct by construction, so
+  judging it would prove nothing.
+- A live REST transport is written but has never touched a real tenant.
+- There is no MCP path yet. Do not claim one. The transport seam exists, so it would be a swap.
 
 ## Links to attach
 

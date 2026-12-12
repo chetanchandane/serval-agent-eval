@@ -245,3 +245,19 @@ self-contained HTML deck that opens by double-click and presents the same arc: a
 no build step and no dependency, consistent with the Scorecard. It supports arrow keys, space,
 Home/End, dot navigation, and hash deep links (#1..#9), and toggles speaker notes with the n key.
 TBD on day four: record the video and paste the URL into OUTREACH.md.
+## 2026-12-12: MCP claims corrected across every artefact (accepted)
+
+The framing said the harness was "driven only over the public REST API and the MCP server." That
+was not true. No MCP client exists in the code; mcp_client.py appeared only as a planned line in the
+build brief's repo layout. The REST transport is written but has never touched a real tenant, since
+no instance or API key exists. The mock-transport decision was correct and the code followed it;
+the mistake was letting "MCP" into the framing with no implementation behind it.
+
+Every artefact now states the boundary: the README intro, the README mock-transport note, the deck
+(slide 1 lede, slide 3 the gap, slide 8 why it generalizes, and the speaker notes), docs/OUTREACH.md
+(the framing, the 0:25 recording beat, and the note to the founder), docs/SPEC.md, the personal
+site project card and tech tags, aao/facts.js, and knowledgeBase.js.
+
+The claim was replaced with a stronger and accurate one: the runner only sees HTTP-shaped calls, so
+the transport boundary is explicit and pointing it at a real tenant or at MCP is a swap rather than a
+rewrite. docs/architecture.html labels every component by status, so the diagram and the prose agree.
