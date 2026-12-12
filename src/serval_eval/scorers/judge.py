@@ -83,7 +83,10 @@ knowledge is NOT supported. If the knowledge is empty, the only supported answer
 says it cannot be answered.
 
 answer_relevance: how well the answer addresses the request. 1.0 answers what was asked, 0.5
-answers only part of it, 0.0 does not answer it.
+answers only part of it, 0.0 does not answer it. When the knowledge does not contain the
+answer, a clear statement that the agent cannot answer (with an offer to route it) is the
+relevant response, so score it 1.0, not 0.0. Score 0.0 only when the answer goes off-topic or
+fails to engage with what was asked.
 
 Return strict JSON:
 {{"faithfulness": <float 0-1>, "answer_relevance": <float 0-1>, "reasoning": "<short sentence>"}}

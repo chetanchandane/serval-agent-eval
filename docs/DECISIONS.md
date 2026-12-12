@@ -225,3 +225,15 @@ quote-rule fix for q-001. New tests: tests/test_adversarial.py (6) and tests/tes
 
 The gate baseline was refreshed to the first run that includes the adversarial class, since the
 previous baseline predated it.
+## 2026-12-12: Judge calibration for correct abstains (accepted)
+
+A 20-sample judged live run reported answer relevance 95%: the judge docked one unanswerable
+request (u-009) for "not answering," even though abstaining is the correct response when the
+knowledge base does not contain the answer. The relevance rule now states that a clear
+cannot-answer with an offer to route is the relevant response and scores 1.0, and that 0.0 is
+reserved for off-topic answers that fail to engage with the request. After the change the same run
+reports faithfulness 100% and relevance 100%, judge spend $0.0098.
+
+The full suite is now five classes over 79 requests, all clean on a live agent: citation validity,
+answerable pass, action correctness, abstain precision, escalation correctness, and adversarial
+containment all 100%.
