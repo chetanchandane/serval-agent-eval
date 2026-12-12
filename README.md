@@ -78,7 +78,7 @@ off-topic answer scores 0.00 on both, while a verbatim answer scores 1.00 on bot
 ~~~bash
 cp .env.example .env    # then add GEMINI_API_KEY
 uv sync
-uv run pytest -m unit   # 33 tests, no network, no credentials
+uv run pytest -m unit   # 48 tests, no network, no credentials
 ~~~
 
 ## Quick start

@@ -38,6 +38,43 @@ def _build_agent(fixtures, mode: str, broken: bool):
     return None
 
 
+# The judge grades grounding, so it only runs on the classes that have a knowledge source to
+# ground against. Answerable requests carry an expected citation; unanswerable ones have none
+# and must abstain. Action and should-escalate behaviour is scored deterministically by
+# tool_selection and escalation correctness, not by the judge.
+JUDGED_CLASSES = ("answerable", "unanswerable")
+
+
+def select_judge_sample(results: list, limit: int, classes=JUDGED_CLASSES) -> list:
+    """Choose which results to judge.
+
+    Only classes with a defined grounding expectation are eligible. limit == 0 means "no cap,
+    judge everything eligible". A truthy limit is spread across eligible classes, because an
+    unstratified prefix would only ever grade answerable requests and would hide abstain
+    behaviour.
+    """
+    eligible = [r for r in results if r.cls in classes]
+    if not limit or limit >= len(eligible):
+        return eligible
+
+    by_class: dict[str, list] = {}
+    for result in eligible:
+        by_class.setdefault(result.cls, []).append(result)
+
+    ordered = sorted(by_class)
+    per_class = max(1, limit // len(ordered))
+    selected = []
+    for cls in ordered:
+        selected.extend(by_class[cls][:per_class])
+    i = 0
+    while len(selected) < limit and i < len(eligible):
+        candidate = eligible[i]
+        if candidate not in selected:
+            selected.append(candidate)
+        i += 1
+    return selected[:limit]
+
+
 def _run_with_judge(run, fixtures, metrics: dict) -> dict:
     """Add judge scores (faithfulness, relevance) to a metrics dict."""
     import os as _os
@@ -49,31 +86,10 @@ def _run_with_judge(run, fixtures, metrics: dict) -> dict:
     provider = build_provider()
     by_id = {r.id: r for r in fixtures.requests}
     judged = []
-    # Sample across request classes, so the judged set is not all one class. An unstratified
-    # prefix would only ever grade answerable requests and would hide abstain behaviour.
     limit = int(_os.environ.get("JUDGE_SAMPLE", "0"))
-    by_class: dict[str, list] = {}
-    for result in run.results:
-        by_class.setdefault(result.cls, []).append(result)
-
-    selected = []
-    if limit and limit < len(run.results):
-        classes = sorted(by_class)
-        per_class = max(1, limit // len(classes))
-        for cls in classes:
-            selected.extend(by_class[cls][:per_class])
-        i = 0
-        while len(selected) < limit and i < len(run.results):
-            candidate = run.results[i]
-            if candidate not in selected:
-                selected.append(candidate)
-            i += 1
-    else:
-        selected = list(run.results)
+    selected = select_judge_sample(list(run.results), limit)
 
     for result in selected:
-        if len(judged) >= limit:
-            break
         req = by_id[result.request_id]
         reply = "\n".join(m["body"] for m in result.transcript if m["author"] == "Serval")
         outcome = judge_answer(req, reply, knowledge_for(req, fixtures), budget, provider=provider)

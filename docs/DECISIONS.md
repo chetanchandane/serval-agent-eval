@@ -162,3 +162,19 @@ formatted Python template, and the nested escaping broke the module with a Synta
 rewritten so Python renders every frame as a complete static document and the browser only paints
 it. This removes the escaping tangle, keeps the frames deterministic, and drops the script tag from
 the page entirely.
+## 2026-12-11: Judge scoped to grounded classes; unlimited-sample bug fixed (accepted)
+
+Two defects surfaced when the judge path was re-run end to end:
+
+1. With JUDGE_SAMPLE unset, the sampling guard read limit == 0 as "cap at zero" and judged
+   nothing, so a full --judge run reported samples=0 and a perfect score over an empty set. The
+   guard now treats 0 as "no cap", and the sampling logic is extracted into select_judge_sample
+   with unit tests for both the unlimited and capped cases.
+2. The judge graded action and should-escalate requests against empty knowledge and marked their
+   (correct) workflow and escalation replies as unfaithful, reporting faithfulness 50%. Faithfulness
+   and relevance are grounding criteria, so the judge now runs only on the classes that have a
+   knowledge source: answerable and unanswerable. Action and should-escalate behavior stays with
+   the deterministic tool_selection and escalation scorers.
+
+After the fix, a live 12-sample judged run reports faithfulness 100% and relevance 100% for
+$0.0054. Both changes are pinned in tests/test_judge.py.

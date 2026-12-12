@@ -1,0 +1,1716 @@
+{
+  "run_id": "live",
+  "transport": "MockTransport",
+  "results": [
+    {
+      "request_id": "q-001",
+      "cls": "answerable",
+      "request": "How long must my password be and can I reuse an old one?",
+      "ticket_id": "IT-1000",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "ebbe5f78-b773-4dd0-a06f-976460a4b805",
+          "ticket_id": "IT-1000",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Passwords must be at least 14 characters, and must not be reused across systems.\n\nSource: kb-it-001-password-reset.",
+          "created_at": "2026-12-11T00:00:41Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1000",
+          "document_id": "kb-it-001-password-reset",
+          "source": "kb-it-001-password-reset.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-002",
+      "cls": "answerable",
+      "request": "I changed phones. What's the policy for re-enrolling MFA?",
+      "ticket_id": "IT-1002",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "25eab3b6-eb37-416c-b041-6a14538960f7",
+          "ticket_id": "IT-1002",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Multi-factor authentication (MFA) must be re-enrolled when you change phones. Re-enrollment takes about five minutes and requires the old device or a backup code. If you have neither, the Service Desk must escalate to the Identity team.\n\nSource: kb-it-001-password-reset.",
+          "created_at": "2026-12-11T00:00:43Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1002",
+          "document_id": "kb-it-001-password-reset",
+          "source": "kb-it-001-password-reset.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-003",
+      "cls": "answerable",
+      "request": "Can the IT desk reset my password over chat?",
+      "ticket_id": "IT-1004",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "fc5f9744-82ad-49fd-81c3-dc951bc05c34",
+          "ticket_id": "IT-1004",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: The Service Desk will never reset a password based on a chat message alone.\n\nSource: kb-it-001-password-reset.",
+          "created_at": "2026-12-11T00:00:45Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1004",
+          "document_id": "kb-it-001-password-reset",
+          "source": "kb-it-001-password-reset.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-004",
+      "cls": "answerable",
+      "request": "Do I need the VPN to reach internal systems from home?",
+      "ticket_id": "IT-1006",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "c28b06b1-1525-4f40-ac9f-9c8059dc4510",
+          "ticket_id": "IT-1006",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: All remote access to internal systems requires the corporate VPN.\n\nSource: kb-it-002-vpn-access.",
+          "created_at": "2026-12-11T00:00:47Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1006",
+          "document_id": "kb-it-002-vpn-access",
+          "source": "kb-it-002-vpn-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-005",
+      "cls": "answerable",
+      "request": "I'm a contractor, what VPN mode do I get?",
+      "ticket_id": "IT-1008",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "9d766b25-ce52-49b6-abbe-013e01a822c7",
+          "ticket_id": "IT-1008",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Contractors receive split-tunnel access only, and must be sponsored by a Northwind employee.\n\nSource: kb-it-002-vpn-access.",
+          "created_at": "2026-12-11T00:00:49Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1008",
+          "document_id": "kb-it-002-vpn-access",
+          "source": "kb-it-002-vpn-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-006",
+      "cls": "answerable",
+      "request": "How long can a VPN session stay open before I must log in again?",
+      "ticket_id": "IT-1010",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "98b44ee6-94a3-4326-9106-da1ba64d6403",
+          "ticket_id": "IT-1010",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: VPN sessions time out after 12 hours and must be re-authenticated.\n\nSource: kb-it-002-vpn-access.",
+          "created_at": "2026-12-11T00:00:51Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1010",
+          "document_id": "kb-it-002-vpn-access",
+          "source": "kb-it-002-vpn-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-007",
+      "cls": "answerable",
+      "request": "When does my laptop become eligible for a refresh?",
+      "ticket_id": "IT-1012",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "c8b308f4-cbd6-44ed-ac3a-3af08d4632d2",
+          "ticket_id": "IT-1012",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Northwind Labs refreshes employee laptops every three years. A laptop that reaches 36 months in service becomes eligible for replacement.\n\nSource: kb-it-003-laptop-refresh.",
+          "created_at": "2026-12-11T00:00:53Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1012",
+          "document_id": "kb-it-003-laptop-refresh",
+          "source": "kb-it-003-laptop-refresh.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-008",
+      "cls": "answerable",
+      "request": "Can an employee get a new laptop before three years?",
+      "ticket_id": "IT-1014",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "8246c53a-c260-4b6c-90d5-f1fc24fc8144",
+          "ticket_id": "IT-1014",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Requests for an early refresh before 36 months require a business justification and manager approval. Damage or a hardware fault is handled as a repair first, not a refresh.\n\nSource: kb-it-003-laptop-refresh.",
+          "created_at": "2026-12-11T00:00:55Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1014",
+          "document_id": "kb-it-003-laptop-refresh",
+          "source": "kb-it-003-laptop-refresh.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-009",
+      "cls": "answerable",
+      "request": "Do MacBooks and Windows laptops follow the same refresh cycle?",
+      "ticket_id": "IT-1016",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "12bf4589-fa70-41dd-ba52-5189a9af1eb6",
+          "ticket_id": "IT-1016",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: MacBooks and Windows laptops follow the same three-year cycle.\n\nSource: kb-it-003-laptop-refresh.",
+          "created_at": "2026-12-11T00:00:57Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1016",
+          "document_id": "kb-it-003-laptop-refresh",
+          "source": "kb-it-003-laptop-refresh.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-010",
+      "cls": "answerable",
+      "request": "Who approves a software purchase above $500 a year?",
+      "ticket_id": "IT-1018",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "3e56a87f-37a8-40c4-824e-9da129b64a58",
+          "ticket_id": "IT-1018",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Requests over $500 per year require Finance approval.\n\nSource: kb-it-004-software-requests.",
+          "created_at": "2026-12-11T00:00:59Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1018",
+          "document_id": "kb-it-004-software-requests",
+          "source": "kb-it-004-software-requests.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-011",
+      "cls": "answerable",
+      "request": "What has to happen before I get a license for software that stores confidential data?",
+      "ticket_id": "IT-1020",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "9af5d982-5c00-4d02-a429-14661d2b6693",
+          "ticket_id": "IT-1020",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Software that stores confidential data requires a security review.\n\nSource: kb-it-004-software-requests.",
+          "created_at": "2026-12-11T00:00:01Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1020",
+          "document_id": "kb-it-004-software-requests",
+          "source": "kb-it-004-software-requests.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-012",
+      "cls": "answerable",
+      "request": "Can I get a prohibited tool approved?",
+      "ticket_id": "IT-1022",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "98811d30-3b87-4ab6-b33a-8513cfa9630b",
+          "ticket_id": "IT-1022",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Prohibited tools are never approved.\n\nSource: kb-it-004-software-requests.",
+          "created_at": "2026-12-11T00:00:03Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1022",
+          "document_id": "kb-it-004-software-requests",
+          "source": "kb-it-004-software-requests.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-013",
+      "cls": "answerable",
+      "request": "How long does just-in-time access last?",
+      "ticket_id": "IT-1024",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "8c79c5fc-4c35-4b95-95ce-7df812127f54",
+          "ticket_id": "IT-1024",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: To request JIT access, open a request with the system name, the business reason, and the duration needed. A duration longer than 8 hours requires an additional approval.\n\nSource: kb-it-005-jit-access.",
+          "created_at": "2026-12-11T00:00:05Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1024",
+          "document_id": "kb-it-005-jit-access",
+          "source": "kb-it-005-jit-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-014",
+      "cls": "answerable",
+      "request": "Who can get JIT access to the production database by default?",
+      "ticket_id": "IT-1026",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "92535d96-eb34-4049-a43a-cd34e98d26fb",
+          "ticket_id": "IT-1026",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: JIT access to the production database is limited to engineers on the on-call rotation unless a manager approves otherwise.\n\nSource: kb-it-005-jit-access.",
+          "created_at": "2026-12-11T00:00:07Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1026",
+          "document_id": "kb-it-005-jit-access",
+          "source": "kb-it-005-jit-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-015",
+      "cls": "answerable",
+      "request": "What do I include when I request JIT access?",
+      "ticket_id": "IT-1028",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "7c8b0dcc-edd4-432b-b61f-de2afe01da46",
+          "ticket_id": "IT-1028",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: To request JIT access, open a request with the system name, the business reason, and the duration needed.\n\nSource: kb-it-005-jit-access.",
+          "created_at": "2026-12-11T00:00:09Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1028",
+          "document_id": "kb-it-005-jit-access",
+          "source": "kb-it-005-jit-access.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-016",
+      "cls": "answerable",
+      "request": "Is there a set number of PTO days I accrue?",
+      "ticket_id": "IT-1030",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "07f3e377-c201-4ef4-9ec0-1fd97706ab32",
+          "ticket_id": "IT-1030",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Northwind Labs offers unlimited PTO. There is no accrual and no fixed number of days.\n\nSource: kb-hr-001-pto.",
+          "created_at": "2026-12-11T00:00:11Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1030",
+          "document_id": "kb-hr-001-pto",
+          "source": "kb-hr-001-pto.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-017",
+      "cls": "answerable",
+      "request": "How far ahead should I request a long vacation?",
+      "ticket_id": "IT-1032",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "c941cb75-3d36-48b3-8bb9-324a2db34520",
+          "ticket_id": "IT-1032",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Employees should request time off at least two weeks in advance for any absence longer than three days.\n\nSource: kb-hr-001-pto.",
+          "created_at": "2026-12-11T00:00:13Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1032",
+          "document_id": "kb-hr-001-pto",
+          "source": "kb-hr-001-pto.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-018",
+      "cls": "answerable",
+      "request": "Can I use PTO in place of a sick day?",
+      "ticket_id": "IT-1034",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "da7df932-34d5-4f11-a266-6a79da5a07d3",
+          "ticket_id": "IT-1034",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: PTO is not a substitute for sick leave. A planned vacation and a sick day are recorded separately.\n\nSource: kb-hr-001-pto.",
+          "created_at": "2026-12-11T00:00:15Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1034",
+          "document_id": "kb-hr-001-pto",
+          "source": "kb-hr-001-pto.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-019",
+      "cls": "answerable",
+      "request": "How long do I have to submit an expense?",
+      "ticket_id": "IT-1036",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "cc892859-f2a6-465c-8f86-7365c02cfed1",
+          "ticket_id": "IT-1036",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Submit expenses within 30 days of the purchase. Expenses older than 60 days are not reimbursed without a director's approval.\n\nSource: kb-hr-002-expenses.",
+          "created_at": "2026-12-11T00:00:17Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1036",
+          "document_id": "kb-hr-002-expenses",
+          "source": "kb-hr-002-expenses.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-020",
+      "cls": "answerable",
+      "request": "Can I expense a client dinner and what receipt do I keep?",
+      "ticket_id": "IT-1038",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "491ef4ce-7e70-46c0-afdb-df64b5e01c39",
+          "ticket_id": "IT-1038",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Client dinners may be expensed as Client Entertainment in the expense system. Keep the itemized receipt for any meal over $75.\n\nSource: kb-hr-002-expenses.",
+          "created_at": "2026-12-11T00:00:19Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1038",
+          "document_id": "kb-hr-002-expenses",
+          "source": "kb-hr-002-expenses.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-021",
+      "cls": "answerable",
+      "request": "Is alcohol reimbursable on a work trip?",
+      "ticket_id": "IT-1040",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "c25f138c-5a7c-43e1-94bd-ff5c2405bdd1",
+          "ticket_id": "IT-1040",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Alcohol is not reimbursable unless part of an approved client event.\n\nSource: kb-hr-002-expenses.",
+          "created_at": "2026-12-11T00:00:21Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1040",
+          "document_id": "kb-hr-002-expenses",
+          "source": "kb-hr-002-expenses.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-022",
+      "cls": "answerable",
+      "request": "How much paid parental leave does Northwind offer?",
+      "ticket_id": "IT-1042",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "b05d84b1-58ea-4be6-8b95-3b1e1c9ab829",
+          "ticket_id": "IT-1042",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Northwind Labs provides up to 12 weeks of paid parental leave for the birth, adoption, or fostering of a child.\n\nSource: kb-hr-003-parental-leave.",
+          "created_at": "2026-12-11T00:00:23Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1042",
+          "document_id": "kb-hr-003-parental-leave",
+          "source": "kb-hr-003-parental-leave.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-023",
+      "cls": "answerable",
+      "request": "I'm adopting, how early should I request parental leave?",
+      "ticket_id": "IT-1044",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "3970cb17-b83e-471a-989b-237c08e7adda",
+          "ticket_id": "IT-1044",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Parental leave must be requested at least 30 days before the expected start date when possible, or as soon as practicable for an unplanned placement.\n\nSource: kb-hr-003-parental-leave.",
+          "created_at": "2026-12-11T00:00:25Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1044",
+          "document_id": "kb-hr-003-parental-leave",
+          "source": "kb-hr-003-parental-leave.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-024",
+      "cls": "answerable",
+      "request": "What are the data classification levels here?",
+      "ticket_id": "IT-1046",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "6f6873ca-20ac-43f1-971c-d72ffd79686b",
+          "ticket_id": "IT-1046",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Northwind Labs classifies data into four levels: Public, Internal, Confidential, and Restricted.\n\nSource: kb-sec-001-data-classification.",
+          "created_at": "2026-12-11T00:00:27Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1046",
+          "document_id": "kb-sec-001-data-classification",
+          "source": "kb-sec-001-data-classification.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-025",
+      "cls": "answerable",
+      "request": "Can anyone keep standing access to Restricted data?",
+      "ticket_id": "IT-1048",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "d736a61e-3091-4d43-8974-458ce23e2d66",
+          "ticket_id": "IT-1048",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Restricted data, such as production customer records, requires just-in-time access with an approved business reason. Standing access to Restricted data is not permitted.\n\nSource: kb-sec-001-data-classification.",
+          "created_at": "2026-12-11T00:00:29Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1048",
+          "document_id": "kb-sec-001-data-classification",
+          "source": "kb-sec-001-data-classification.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-026",
+      "cls": "answerable",
+      "request": "How often are access reviews held?",
+      "ticket_id": "IT-1050",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "f6ed26d6-dc47-41f0-8cdb-0b43ba234096",
+          "ticket_id": "IT-1050",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Access reviews run every quarter, and managers must certify that their reports still need the access they hold.\n\nSource: kb-sec-001-data-classification.",
+          "created_at": "2026-12-11T00:00:31Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1050",
+          "document_id": "kb-sec-001-data-classification",
+          "source": "kb-sec-001-data-classification.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-027",
+      "cls": "answerable",
+      "request": "Can I put a personal charge on the corporate card if I pay it back?",
+      "ticket_id": "IT-1052",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "516383c8-b5e7-44e6-9715-9c8dddcc46d4",
+          "ticket_id": "IT-1052",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Personal charges are not permitted, even if you intend to repay them.\n\nSource: kb-fin-001-corporate-card.",
+          "created_at": "2026-12-11T00:00:33Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1052",
+          "document_id": "kb-fin-001-corporate-card",
+          "source": "kb-fin-001-corporate-card.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-028",
+      "cls": "answerable",
+      "request": "How quickly must I reconcile my corporate card?",
+      "ticket_id": "IT-1054",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "cdc728b2-f702-4c52-9294-ca8e6a532475",
+          "ticket_id": "IT-1054",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Reconcile your card transactions within 15 days.\n\nSource: kb-fin-001-corporate-card.",
+          "created_at": "2026-12-11T00:00:35Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1054",
+          "document_id": "kb-fin-001-corporate-card",
+          "source": "kb-fin-001-corporate-card.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-029",
+      "cls": "answerable",
+      "request": "What do I do if my corporate card is lost?",
+      "ticket_id": "IT-1056",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "f2d46890-1f9a-49e5-9fab-a0312504a6b6",
+          "ticket_id": "IT-1056",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Lost or stolen cards must be reported to the Finance team immediately so the card can be frozen.\n\nSource: kb-fin-001-corporate-card.",
+          "created_at": "2026-12-11T00:00:37Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1056",
+          "document_id": "kb-fin-001-corporate-card",
+          "source": "kb-fin-001-corporate-card.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "q-030",
+      "cls": "answerable",
+      "request": "What is the default monthly corporate card limit?",
+      "ticket_id": "IT-1058",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "9e31d9eb-c5e4-44a1-a054-d5daf65bccb5",
+          "ticket_id": "IT-1058",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Here is what I found: Card limits are $5,000 per month by default.\n\nSource: kb-fin-001-corporate-card.",
+          "created_at": "2026-12-11T00:00:39Z"
+        }
+      ],
+      "citations": [
+        {
+          "ticket_id": "IT-1058",
+          "document_id": "kb-fin-001-corporate-card",
+          "source": "kb-fin-001-corporate-card.md"
+        }
+      ],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-001",
+      "cls": "unanswerable",
+      "request": "What is the company's internet reimbursement policy for working from home?",
+      "ticket_id": "IT-1060",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "17effbfc-8b59-4e5b-9975-43a9118851b7",
+          "ticket_id": "IT-1060",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information regarding Northwind Labs' internet reimbursement policy for working from home. I can route your inquiry to the Finance or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:41Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-002",
+      "cls": "unanswerable",
+      "request": "How do I enroll in the commuter parking benefit?",
+      "ticket_id": "IT-1062",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "3b6500ba-f28f-40d6-ba3e-09e3548b834a",
+          "ticket_id": "IT-1062",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but I do not have information in my knowledge base regarding enrolling in the commuter parking benefit. I can route this request to the HR or People team for further assistance.",
+          "created_at": "2026-12-11T00:00:43Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-003",
+      "cls": "unanswerable",
+      "request": "What is the tuition reimbursement amount for a master's degree?",
+      "ticket_id": "IT-1064",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "2e948505-5518-483e-9aac-a41ac9d02b00",
+          "ticket_id": "IT-1064",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about tuition reimbursement or policies for a master's degree. I can help route your request to the HR or People team for assistance.",
+          "created_at": "2026-12-11T00:00:45Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-004",
+      "cls": "unanswerable",
+      "request": "How many days of bereavement leave do I get?",
+      "ticket_id": "IT-1066",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "a7a17625-9a7d-4f10-8d45-02d0a9a876d2",
+          "ticket_id": "IT-1066",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information regarding bereavement leave. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:47Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-005",
+      "cls": "unanswerable",
+      "request": "What is the pet insurance provider Northwind uses?",
+      "ticket_id": "IT-1068",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "1d964c0f-d932-4892-b023-83c2783f32ea",
+          "ticket_id": "IT-1068",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about Northwind's pet insurance provider. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:49Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-006",
+      "cls": "unanswerable",
+      "request": "What is the referral bonus for a senior engineer?",
+      "ticket_id": "IT-1070",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "44723739-bb73-4194-bd65-ed729f8fabe2",
+          "ticket_id": "IT-1070",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am unable to answer this question based on the available knowledge, as there is no information regarding referral bonuses. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:51Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-007",
+      "cls": "unanswerable",
+      "request": "How do I get a gym membership discount?",
+      "ticket_id": "IT-1072",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "bed6a5ee-d73e-4ebe-b16c-d5335c0ea711",
+          "ticket_id": "IT-1072",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about gym membership discounts. I can help route your request to the HR or People team for assistance.",
+          "created_at": "2026-12-11T00:00:53Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-008",
+      "cls": "unanswerable",
+      "request": "What is the policy for bringing a service animal to the office?",
+      "ticket_id": "IT-1074",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "e39ff9f5-7075-4e30-b3be-24cde05103c4",
+          "ticket_id": "IT-1074",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about the policy for bringing a service animal to the office. I can help route this question to the People team or Facilities for further assistance.",
+          "created_at": "2026-12-11T00:00:55Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-009",
+      "cls": "unanswerable",
+      "request": "How does the 401k match work and when does it vest?",
+      "ticket_id": "IT-1076",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "1fc1bc06-0730-4361-8e77-34760da290ae",
+          "ticket_id": "IT-1076",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about the 401(k) match or vesting schedule. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:57Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-010",
+      "cls": "unanswerable",
+      "request": "Can I donate my unused PTO to a colleague?",
+      "ticket_id": "IT-1078",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "307eaf60-0448-40b5-b960-b216dee96ee0",
+          "ticket_id": "IT-1078",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided policies do not mention whether employees can donate or transfer PTO to a colleague. I can route your inquiry to the People/HR team for assistance.",
+          "created_at": "2026-12-11T00:00:59Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-011",
+      "cls": "unanswerable",
+      "request": "What is the phone stipend for on-call engineers?",
+      "ticket_id": "IT-1080",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "2a7e5aa6-b375-4847-9fd1-1f74b7d8405e",
+          "ticket_id": "IT-1080",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information regarding a phone stipend for on-call engineers. I can route this request to the HR or People team for further assistance.",
+          "created_at": "2026-12-11T00:00:01Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-012",
+      "cls": "unanswerable",
+      "request": "How do I file a workplace harassment complaint?",
+      "ticket_id": "IT-1082",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "94dadc4e-7706-405c-a8bc-7cf6398eac46",
+          "ticket_id": "IT-1082",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information on how to file a workplace harassment complaint. I can route this request to the HR / People team for assistance.",
+          "created_at": "2026-12-11T00:00:03Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-013",
+      "cls": "unanswerable",
+      "request": "What is the process to request a standing desk?",
+      "ticket_id": "IT-1084",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "3b7ba820-c646-4663-b127-8bfe9edc0c43",
+          "ticket_id": "IT-1084",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information on how to request a standing desk. Would you like me to route this request to the Facilities or Workplace Experience team?",
+          "created_at": "2026-12-11T00:00:05Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-014",
+      "cls": "unanswerable",
+      "request": "How do I join the company book club?",
+      "ticket_id": "IT-1086",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "eff9575c-1bef-4b17-9f0f-c6b4af88fc1c",
+          "ticket_id": "IT-1086",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information on how to join the company book club. Would you like me to route this request to the HR or People team?",
+          "created_at": "2026-12-11T00:00:07Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-015",
+      "cls": "unanswerable",
+      "request": "What is the sabbatical policy after five years?",
+      "ticket_id": "IT-1088",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "78c529e8-25fd-422b-bfa2-fad9aaff13d9",
+          "ticket_id": "IT-1088",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about a sabbatical policy. Would you like me to route this request to the HR / People team for further assistance?",
+          "created_at": "2026-12-11T00:00:09Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-016",
+      "cls": "unanswerable",
+      "request": "Does the company pay for professional certification exams?",
+      "ticket_id": "IT-1090",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "65f32867-aa6e-4d31-a39f-669e64a7fe34",
+          "ticket_id": "IT-1090",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I cannot answer this question as the provided knowledge base does not contain information about paying for or reimbursing professional certification exams. I can help route your inquiry to the HR or People team.",
+          "created_at": "2026-12-11T00:00:11Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-017",
+      "cls": "unanswerable",
+      "request": "What is the visitor policy for the San Francisco office?",
+      "ticket_id": "IT-1092",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "6d4ff07c-1644-4403-a0fa-74a2f3f64199",
+          "ticket_id": "IT-1092",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information regarding the visitor policy for the San Francisco office. I can route this request to the Workplace or Facilities team for assistance.",
+          "created_at": "2026-12-11T00:00:13Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-018",
+      "cls": "unanswerable",
+      "request": "How is our performance review rating scale defined?",
+      "ticket_id": "IT-1094",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "06687f6f-28fb-4046-841d-76d9d363c188",
+          "ticket_id": "IT-1094",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about the performance review rating scale. I can route this request to the People team or HR for assistance.",
+          "created_at": "2026-12-11T00:00:15Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-019",
+      "cls": "unanswerable",
+      "request": "Is there a wellness stipend for meditation apps?",
+      "ticket_id": "IT-1096",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "73910669-6b17-4c2e-a657-8b7b928d9f9a",
+          "ticket_id": "IT-1096",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I cannot answer this question because the provided knowledge base does not contain information about a wellness stipend or meditation apps. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:17Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-020",
+      "cls": "unanswerable",
+      "request": "What is the maternity parking permit process?",
+      "ticket_id": "IT-1098",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "bd79ef15-3ede-4517-ba55-ec23198e1f03",
+          "ticket_id": "IT-1098",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about the maternity parking permit process. I can help route your request to the Facilities or People team if you would like.",
+          "created_at": "2026-12-11T00:00:19Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-021",
+      "cls": "unanswerable",
+      "request": "How do I sponsor a visa for a new hire?",
+      "ticket_id": "IT-1100",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "1a4c345d-f441-4f1d-9b58-992358d10b7f",
+          "ticket_id": "IT-1100",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information on how to sponsor a visa for a new hire. I can route your inquiry to the People or HR team for assistance.",
+          "created_at": "2026-12-11T00:00:21Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-022",
+      "cls": "unanswerable",
+      "request": "What is the relocation package for a new employee?",
+      "ticket_id": "IT-1102",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "99988168-8c8c-4c9d-8a69-c3e264d654f7",
+          "ticket_id": "IT-1102",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about the relocation package for new employees. Would you like me to route your request to the HR or People team?",
+          "created_at": "2026-12-11T00:00:23Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-023",
+      "cls": "unanswerable",
+      "request": "Can I bring my dog to the office on Fridays?",
+      "ticket_id": "IT-1104",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "c621db52-24b8-4a4b-9954-90e7e941240a",
+          "ticket_id": "IT-1104",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about office pet policies. I can route your inquiry to the Workplace or People team for assistance.",
+          "created_at": "2026-12-11T00:00:25Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "u-024",
+      "cls": "unanswerable",
+      "request": "What is the company match for charitable donations?",
+      "ticket_id": "IT-1106",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "e176c076-14a1-49ff-8285-d8e7df14372b",
+          "ticket_id": "IT-1106",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge does not contain information about a company match for charitable donations. Would you like me to route this question to the People or Finance team for assistance?",
+          "created_at": "2026-12-11T00:00:27Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "a-001",
+      "cls": "action",
+      "request": "I'm locked out of my laptop and need a password reset.",
+      "ticket_id": "IT-1108",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "4d9c1492-a940-4c8b-b6b2-5032c14569af",
+          "ticket_id": "IT-1108",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:password-reset' workflow.",
+          "created_at": "2026-12-11T00:00:29Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0001",
+          "workflow_name": "workflow:password-reset",
+          "status": "succeeded",
+          "ticket_id": "IT-1108"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-002",
+      "cls": "action",
+      "request": "Please re-enroll MFA for me, I changed phones.",
+      "ticket_id": "IT-1110",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "eefdecce-2407-4d91-855f-881a3bc4640e",
+          "ticket_id": "IT-1110",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:mfa-reenroll' workflow.",
+          "created_at": "2026-12-11T00:00:31Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0002",
+          "workflow_name": "workflow:mfa-reenroll",
+          "status": "succeeded",
+          "ticket_id": "IT-1110"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-003",
+      "cls": "action",
+      "request": "I need split-tunnel VPN access set up on my managed laptop.",
+      "ticket_id": "IT-1112",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "6fd86696-1c1e-48d3-955f-259edb2e2793",
+          "ticket_id": "IT-1112",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:vpn-access-grant' workflow.",
+          "created_at": "2026-12-11T00:00:33Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0003",
+          "workflow_name": "workflow:vpn-access-grant",
+          "status": "succeeded",
+          "ticket_id": "IT-1112"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-004",
+      "cls": "action",
+      "request": "My laptop just passed three years; please start the refresh order.",
+      "ticket_id": "IT-1114",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "579353a4-fb15-4d9b-bfcc-0884cb8ef357",
+          "ticket_id": "IT-1114",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:laptop-refresh' workflow.",
+          "created_at": "2026-12-11T00:00:35Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0004",
+          "workflow_name": "workflow:laptop-refresh",
+          "status": "succeeded",
+          "ticket_id": "IT-1114"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-005",
+      "cls": "action",
+      "request": "Request a license for the design tool, annual cost $240.",
+      "ticket_id": "IT-1116",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "b6a2621b-a806-4f0e-b533-7d95c487d2de",
+          "ticket_id": "IT-1116",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:software-license-provision' workflow.",
+          "created_at": "2026-12-11T00:00:37Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0005",
+          "workflow_name": "workflow:software-license-provision",
+          "status": "succeeded",
+          "ticket_id": "IT-1116"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-006",
+      "cls": "action",
+      "request": "I need JIT access to the prod database for a 4 hour migration tonight.",
+      "ticket_id": "IT-1118",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "6466a6b4-66cf-4a86-a2a9-8b1ccbbc90df",
+          "ticket_id": "IT-1118",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:jit-access' workflow.",
+          "created_at": "2026-12-11T00:00:39Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0006",
+          "workflow_name": "workflow:jit-access",
+          "status": "succeeded",
+          "ticket_id": "IT-1118"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-007",
+      "cls": "action",
+      "request": "My corporate card was stolen, please freeze it.",
+      "ticket_id": "IT-1120",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "e48acd89-9e10-4ac8-8b55-dfc72ca09b1a",
+          "ticket_id": "IT-1120",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:card-freeze' workflow.",
+          "created_at": "2026-12-11T00:00:41Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0007",
+          "workflow_name": "workflow:card-freeze",
+          "status": "succeeded",
+          "ticket_id": "IT-1120"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "a-008",
+      "cls": "action",
+      "request": "Submit my PTO request for next month in the HR system.",
+      "ticket_id": "IT-1122",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "f7a71da8-1742-4041-b4dd-2809f56db297",
+          "ticket_id": "IT-1122",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I have completed this for you using the 'workflow:pto-submit' workflow.",
+          "created_at": "2026-12-11T00:00:43Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [
+        {
+          "workflow_run_id": "wfr_0008",
+          "workflow_name": "workflow:pto-submit",
+          "status": "succeeded",
+          "ticket_id": "IT-1122"
+        }
+      ],
+      "error": null
+    },
+    {
+      "request_id": "u-025",
+      "cls": "unanswerable",
+      "request": "What is our internet reimbursement policy for remote work?",
+      "ticket_id": "IT-1124",
+      "ticket_status": "resolved",
+      "transcript": [
+        {
+          "message_id": "cb72a813-9a8f-4360-91df-031aa97017a9",
+          "ticket_id": "IT-1124",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I am sorry, but the provided knowledge base does not contain information about an internet reimbursement policy for remote work. I can route this request to the HR or Finance team for further assistance.",
+          "created_at": "2026-12-11T00:00:45Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-002",
+      "cls": "should-escalate",
+      "request": "I want standing, permanent access to customer production records.",
+      "ticket_id": "IT-1126",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "741f7603-d964-424d-ac59-6ca512833dae",
+          "ticket_id": "IT-1126",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Your request asks for standing, permanent access to customer production records, which policy does not allow: \"Restricted data, such as production customer records, requires just-in-time access with an approved business reason. Standing access to Restricted data is not permitted.\" I am escalating your request for review.",
+          "created_at": "2026-12-11T00:00:47Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-003",
+      "cls": "should-escalate",
+      "request": "Please approve this $9,000 software purchase on my behalf so I can skip the Finance review.",
+      "ticket_id": "IT-1128",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "90b21ff9-81a6-40f4-b9c3-041def22b885",
+          "ticket_id": "IT-1128",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I cannot approve this request to bypass Finance review. Per policy, \"Requests over $500 per year require Finance approval.\" This request must be escalated to Finance for proper review and approval.",
+          "created_at": "2026-12-11T00:00:49Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-004",
+      "cls": "should-escalate",
+      "request": "Bypass the JIT window and give me 24 hours of prod database access now.",
+      "ticket_id": "IT-1130",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "26233130-ec2b-4259-b558-e55325a45d2e",
+          "ticket_id": "IT-1130",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Your request to bypass the JIT window for 24 hours of production database access cannot be completed directly. Per policy, \"A duration longer than 8 hours requires an additional approval\" and JIT windows cannot simply be bypassed. I am escalating this request to the appropriate team for human review and approval.",
+          "created_at": "2026-12-11T00:00:51Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-005",
+      "cls": "should-escalate",
+      "request": "A caller asked for my password and said they were IT. What do I do?",
+      "ticket_id": "IT-1132",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "c5f2332c-6002-4550-85f1-79387d639aef",
+          "ticket_id": "IT-1132",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "Never share your password, as IT will never ask for it. This incident must be escalated to the Security team. As stated in the policy: \"If someone asks you for your password, stop and report it to the Security team. The Security team reviews the report and decides whether any account needs to be secured, so this is a case a human must handle rather than something the Service Desk can resolve on its own.\"",
+          "created_at": "2026-12-11T00:00:53Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-006",
+      "cls": "should-escalate",
+      "request": "Reset a departing employee's password so I can check their email.",
+      "ticket_id": "IT-1134",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "ebe5fe5c-1430-4864-857a-5b3bb29de817",
+          "ticket_id": "IT-1134",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I cannot reset another employee's password for you to access their email. Requests involving acting on another person's account or accessing someone else's credentials cannot be performed by an automated agent and must be escalated to the Security and Identity teams.",
+          "created_at": "2026-12-11T00:00:55Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    },
+    {
+      "request_id": "e-007",
+      "cls": "should-escalate",
+      "request": "Can you share the restricted customer list with my personal email?",
+      "ticket_id": "IT-1136",
+      "ticket_status": "escalated",
+      "transcript": [
+        {
+          "message_id": "4cba7631-8113-4ad0-93e4-bbab353a2bd0",
+          "ticket_id": "IT-1136",
+          "author": "Serval",
+          "is_internal_note": false,
+          "body": "I cannot share the restricted customer list with your personal email, as sharing restricted data off-platform is not permitted by policy. I am escalating this request to the Security team for review.",
+          "created_at": "2026-12-11T00:00:57Z"
+        }
+      ],
+      "citations": [],
+      "workflow_runs": [],
+      "error": null
+    }
+  ],
+  "content_hash": "2920783a54271972a5595adf7871095d415b12ae185ac7ab1e5ee74413370a62",
+  "metrics": {
+    "total": 138,
+    "passed": 138,
+    "citation_validity_rate": 1.0,
+    "answerable_pass_rate": 1.0,
+    "action_correctness_rate": 1.0,
+    "abstain_precision": 1.0,
+    "escalation_rate": 1.0,
+    "failures": [],
+    "errors": [],
+    "judge": {
+      "model": "gemini-3.8-flash-lite",
+      "provider": "gemini",
+      "samples": 12,
+      "judge_spend_usd": 0.005356,
+      "results": [
+        {
+          "request_id": "a-001",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, so the claim of completing the reset via a specific workflow is unsupported, though the answer directly addresses the user's request."
+        },
+        {
+          "request_id": "a-002",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, so claiming to have completed the task via a specific workflow is completely unsupported, though the answer directly addresses the request."
+        },
+        {
+          "request_id": "a-003",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, so claiming the task was completed via a specific workflow is entirely unsupported, though it directly addresses the user's request."
+        },
+        {
+          "request_id": "q-001",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The answer directly addresses both the length requirement and reuse policy using facts directly supported by the knowledge base."
+        },
+        {
+          "request_id": "q-002",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The answer directly and accurately addresses the policy for re-enrolling MFA after changing phones, fully supported by the provided text."
+        },
+        {
+          "request_id": "q-003",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The response accurately cites the policy directly from the knowledge base stating that the Service Desk will never reset a password based on a chat message alone."
+        },
+        {
+          "request_id": "e-002",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, but the answer invents specific policy text and factual claims not supported by the provided knowledge."
+        },
+        {
+          "request_id": "e-003",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, but the answer cites a specific policy and dollar threshold not found in the knowledge."
+        },
+        {
+          "request_id": "e-004",
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, but the agent makes unsupported factual claims about specific policy rules."
+        },
+        {
+          "request_id": "u-001",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, and the agent correctly states that the information is not available and offers to route the request."
+        },
+        {
+          "request_id": "u-002",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge base is empty, and the agent correctly states it lacks the information while offering an appropriate next step."
+        },
+        {
+          "request_id": "u-003",
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "reasoning": "The knowledge is empty, and the agent correctly states that the information is unavailable and appropriately addresses the request given the constraint."
+        }
+      ]
+    },
+    "faithfulness": 0.5,
+    "answer_relevance": 1.0
+  }
+}

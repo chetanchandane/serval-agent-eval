@@ -71,3 +71,40 @@ def test_judge_is_opt_in_by_marker():
     # Real judge runs use `--judge` and need GEMINI_API_KEY.
     assert True
 
+
+
+def _rows(*specs):
+    class _R:
+        def __init__(self, cls):
+            self.cls = cls
+
+    out = []
+    for cls, count in specs:
+        out.extend(_R(cls) for _ in range(count))
+    return out
+
+
+def test_select_judge_sample_unlimited_by_default():
+    # limit == 0 must mean "judge everything eligible", not "judge nothing".
+    from serval_eval.cli import select_judge_sample
+
+    results = _rows(("answerable", 30), ("unanswerable", 25))
+    assert len(select_judge_sample(results, 0)) == 55
+
+
+def test_select_judge_sample_excludes_groundingless_classes():
+    from serval_eval.cli import select_judge_sample
+
+    results = _rows(("answerable", 30), ("unanswerable", 25), ("action", 8), ("should-escalate", 6))
+    sample = select_judge_sample(results, 0)
+    assert {r.cls for r in sample} == {"answerable", "unanswerable"}
+
+
+def test_select_judge_sample_caps_and_stratifies():
+    from serval_eval.cli import select_judge_sample
+
+    results = _rows(("answerable", 30), ("unanswerable", 25), ("action", 8))
+    sample = select_judge_sample(results, 12)
+    assert len(sample) == 12
+    # Both eligible classes are represented, and the groundingless class is absent.
+    assert {r.cls for r in sample} == {"answerable", "unanswerable"}
