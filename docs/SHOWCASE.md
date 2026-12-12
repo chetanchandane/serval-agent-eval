@@ -1,33 +1,27 @@
 # Showcase plan
 
 How the work is presented so a hiring manager never stares at a terminal. Produced entirely from a
-committed run JSON. See BUILD_BRIEF section 8 for the full rationale.
+committed run JSON. See BUILD_BRIEF section 8 for the full rationale, and OUTREACH.md for the
+recording script, deck outline, and the note to the founder.
 
 ## Artefacts
 
-1. **Scorecard** — one self-contained HTML file (`report/scorecard.html`) with headline metric row,
-   metric-vs-baseline bars with the gate line, a resolve/escalate confusion matrix, per-class pass
-   rates, a failure-cluster treemap, and a run-to-run trend line.
-2. **Replay viewer** — request-as-chat, citation chips linking to sources, a tool-call timeline, a
-   decision badge, and a good-vs-broken-skill diff for the demo.
-3. **README hero GIF** — a run progressing and a metric dropping below the gate.
-4. **Narrated deck** — a short slide version (visualize/presentations skills) plus a 3 to 4 minute
-   screen recording.
+1. **Scorecard** - one self-contained HTML file (`report/scorecard.html`) with a headline metric
+   row, per-class pass rates, failure clusters, and a run-to-run trend line. Published to GitHub
+   Pages as `index.html`.
+2. **Replay viewer** - a tab in the Scorecard: request-as-chat, citation chips, a decision badge,
+   and a per-request pass or fail verdict.
+3. **README hero GIF** - a run progressing and a metric dropping below the gate (`docs/hero.gif`).
+4. **Deck** - `docs/deck.html`, a self-contained nine-slide deck of the same arc. Arrow keys,
+   space, Home/End, dot navigation, hash deep links (`#1`..`#9`), and `n` to toggle speaker notes.
+5. **Narrated recording** - a 3 to 4 minute screen capture. Script in `docs/OUTREACH.md`.
 
 ## Hosting
 
-GitHub Pages for the new repo, linked from chetanchandane.github.io.
+- Scorecard: https://chetanchandane.github.io/serval-agent-eval/ (Pages workflow on every push).
+- Linked from the personal site as flagship project 01, with a Live Scorecard button.
 
-## Outreach note to Jake Stauch (draft, under ~150 words)
+## The note to the founder
 
-> Hi Jake, your piece on the Automation Engineer stuck with me, the line that anyone can build now
-> and building the right thing is still hard. I build multi-tenant retrieval and evaluation systems
-> on AWS, and I took that discipline to Serval. I wrote an open evaluation harness for the Help Desk
-> Agent that runs on your public API and MCP server, scores resolution, grounding, and policy
-> compliance with a citation check on every answer, and gates the build in CI, the way I gate my own
-> retrieval service. It catches a skill regression that drops citation validity from 98% to 93%.
-> Two-minute demo and repo are linked below. I would love to bring this evaluation rig, and the
-> retrieval work behind it, to the Agent Systems team.
-
-TBD before sending: exact numbers from the real demo run, repo link, video link.
-
+The note lives in `docs/OUTREACH.md` so it can be iterated without touching this file. Every
+number in it is traced to a committed run.
