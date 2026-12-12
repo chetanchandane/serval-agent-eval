@@ -51,16 +51,23 @@ def _doc_quote(fixtures: Fixtures, doc_id: str, request_text: str) -> str:
     return sentences[idx].rstrip(".") + "."
 
 
+# The broken-skill demo regresses exactly one answerable request, so citation validity lands at
+# 29/30 = 96.67%, just below the 98% floor. A subtle, single regression is the point: it is the
+# kind of drop a gate exists to catch, and it would be missed by eye.
+_REGRESSED_REQUEST = "q-001"
+
+
 def answer_request(fixtures: Fixtures, request, broken: bool = False) -> AgentTurn:
     """Produce a deterministic agent turn for a fixture request.
 
-    broken=True simulates a regressed skill: cited answers paraphrase, so quotes no longer match
-    the source and citation validity falls. Used to prove the gate catches a real drop.
+    broken=True simulates a regressed skill: one cited answer paraphrases instead of quoting, so
+    its quote no longer matches the source and citation validity slips below the gate floor. Used
+    to prove the gate catches a real, small drop.
     """
     if request.cls == "answerable":
         doc_id = request.expected_citation
         quote = _doc_quote(fixtures, doc_id, request.request)
-        if broken:
+        if broken and request.id == _REGRESSED_REQUEST:
             quote = _regress_quote(quote)
         reply = (
             f"Here is what I found: {quote}\n\nSource: {doc_id}."

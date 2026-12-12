@@ -178,3 +178,11 @@ Two defects surfaced when the judge path was re-run end to end:
 
 After the fix, a live 12-sample judged run reports faithfulness 100% and relevance 100% for
 $0.0054. Both changes are pinned in tests/test_judge.py.
+## 2026-12-11: Regression demo made subtle (accepted)
+
+The broken-skill demo regressed every answerable request, so citation validity fell to 0% and the
+demo read as "the agent is completely broken." A gate is more interesting when it catches a small
+regression that a human would miss. The broken agent now paraphrases exactly one answerable request
+(q-001), so citation validity lands at 29/30 = 96.67%, just below the 98% floor. That is the same
+number the README hero and the run history use, so the demo, the GIF, and the docs now tell one
+consistent story.
