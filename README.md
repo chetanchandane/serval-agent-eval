@@ -7,6 +7,9 @@ cited source, used an approved action, and respected policy**.
 
 ![A run progressing, a citation-validity regression landing, and the gate failing](docs/hero.gif)
 
+**[Live scorecard](https://chetanchandane.github.io/serval-agent-eval/)** &middot; one self-contained
+HTML file, rebuilt from the newest committed run on every push.
+
 Built and demonstrated on a **mock transport** that mirrors Serval's documented API shapes, because
 no Serval instance is available. `live` mode is written to the documented shapes but is not tested
 against a real tenant.

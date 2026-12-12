@@ -186,3 +186,11 @@ regression that a human would miss. The broken agent now paraphrases exactly one
 (q-001), so citation validity lands at 29/30 = 96.67%, just below the 98% floor. That is the same
 number the README hero and the run history use, so the demo, the GIF, and the docs now tell one
 consistent story.
+## 2026-12-11: Scorecard published to GitHub Pages (accepted)
+
+A Pages workflow (.github/workflows/pages.yml) builds the scorecard from the newest committed run
+and deploys report/scorecard.html as index.html on every push to main. Live at
+https://chetanchandane.github.io/serval-agent-eval/ . The first run failed because the workflow
+token cannot create a Pages site, enablement: true needs a site to already exist. After the repo
+owner enabled Pages in Settings > Pages, the workflow goes green on the next push. The README links
+the live scorecard under the hero GIF.
