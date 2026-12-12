@@ -48,6 +48,25 @@ rates at 100.00% with 0 failures. M4 acceptance met.
 Note for M6: the mock agent is correct by construction, so the gate needs a way to inject a
 deliberate regression (a "broken" mode) to prove it fails on a real drop. Planned in M6.
 
+## 2026-12-11: M5 judge and M6 gate + CI (accepted)
+
+M5: `scorers/judge.py` grades faithfulness and answer relevance via the Bedrock Converse API, with
+a hard `Budget` ceiling (default $10/run, env JUDGE_BUDGET_USD) that raises `BudgetExceeded` before
+crossing it. Opt-in; unit tests monkeypatch the client, so CI stays free.
+
+M6: `gate.py` compares a run to `eval/gate.json` (absolute floors plus a 3-point relative drop),
+`eval/gate.json` points at the committed clean baseline, and `.github/workflows/eval.yml` runs
+units, lint, the eval, the gate, and the regression demo.
+
+Added a `broken` mode to the mock agent that paraphrases cited answers, to simulate a regressed
+skill. `serval-eval regression` shows the gate failing on it.
+
+Verified: `uv run pytest -m unit` passes (27 tests), ruff clean. `serval-eval run` reports all
+rates at 100%; `serval-eval gate` passes the clean run and `serval-eval regression` fails with
+citation_validity 96.67% below the 98% floor. M5 and M6 acceptance met.
+
+Added a `serval-eval` console entry point (run | gate | regression) and a hatchling build backend.
+
 ## 2026-12-11: Project approved, scope fixed
 
 Intent: an open, CI-gated evaluation harness for Serval's Help Desk Agent, over its public REST API
