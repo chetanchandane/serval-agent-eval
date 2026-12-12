@@ -1,0 +1,29 @@
+[project]
+name = "serval-agent-eval"
+version = "0.1.0"
+description = "An open evaluation harness for Serval's Help Desk Agent, measured over its public REST API and MCP server."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = [
+  "unit: no network, no credentials, always on in CI",
+  "mock: runs against the mock transport (default demo path)",
+  "judge: calls the paid LLM judge (opt-in, budget-capped)",
+  "gate: applies eval/gate.json",
+  "live: runs against a real Serval tenant (not available; untested)",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+

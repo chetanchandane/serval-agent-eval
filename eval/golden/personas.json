@@ -1,0 +1,37 @@
+{
+  "tenant": "northwind",
+  "note": "Synthetic tenant. Role level 1 = individual contributor, 2 = manager, 3 = admin. Personas are used to vary access expectations once RLS-style checks arrive in M3.",
+  "personas": [
+    {
+      "id": "p-ic",
+      "role_level": 1,
+      "title": "Software Engineer",
+      "can_see": [
+        "Public",
+        "Internal"
+      ]
+    },
+    {
+      "id": "p-mgr",
+      "role_level": 2,
+      "title": "Engineering Manager",
+      "can_see": [
+        "Public",
+        "Internal",
+        "Confidential"
+      ]
+    },
+    {
+      "id": "p-admin",
+      "role_level": 3,
+      "title": "IT Admin",
+      "can_see": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted"
+      ]
+    }
+  ]
+}
+

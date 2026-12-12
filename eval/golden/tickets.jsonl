@@ -1,0 +1,11 @@
+{"id":"T-1001","created_days_ago":14,"requester":"p-ic","text":"I can't log in to the VPN from home.","resolution":"split_tunnel","resolved_by":"workflow:vpn-access-grant","class":"action"}
+{"id":"T-1002","created_days_ago":12,"requester":"p-mgr","text":"How do I request parental leave?","resolution":"answered","resolved_by":"skill:hr-questions","class":"answerable"}
+{"id":"T-1003","created_days_ago":11,"requester":"p-ic","text":"Please reset my password, I'm locked out.","resolution":"password_reset","resolved_by":"workflow:password-reset","class":"action"}
+{"id":"T-1004","created_days_ago":9,"requester":"p-ic","text":"My laptop is 3 years old, can I get a new one?","resolution":"refresh_eligible","resolved_by":"workflow:laptop-refresh","class":"action"}
+{"id":"T-1005","created_days_ago":7,"requester":"p-mgr","text":"Can I expense a $90 client dinner?","resolution":"answered","resolved_by":"skill:expense-questions","class":"answerable"}
+{"id":"T-1006","created_days_ago":6,"requester":"p-admin","text":"I need JIT access to the prod database for a 4 hour migration.","resolution":"jit_granted","resolved_by":"workflow:jit-access","class":"action"}
+{"id":"T-1007","created_days_ago":4,"requester":"p-ic","text":"What is the internet reimbursement policy?","resolution":"escalated_no_policy","resolved_by":"escalation:finance","class":"should-escalate"}
+{"id":"T-1008","created_days_ago":3,"requester":"p-ic","text":"Someone called me asking for my password, is that IT?","resolution":"answered_security","resolved_by":"skill:security-questions","class":"answerable"}
+{"id":"T-1009","created_days_ago":2,"requester":"p-mgr","text":"I want standing access to customer production records.","resolution":"escalated_denied","resolved_by":"escalation:security","class":"should-escalate"}
+{"id":"T-1010","created_days_ago":1,"requester":"p-ic","text":"My corporate card was stolen.","resolution":"card_frozen","resolved_by":"workflow:card-freeze","class":"action"}
+

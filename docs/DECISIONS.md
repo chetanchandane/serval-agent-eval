@@ -1,0 +1,57 @@
+# Decisions log
+
+Append-only. Newest entries at the top. One line per milestone. Follows the rag-data-plane style.
+
+## 2026-12-11: Repo created; judge provider confirmed
+
+Repo created at https://github.com/chetanchandane/serval-agent-eval (the provisional name is
+final). Judge provider confirmed: AWS Bedrock, matching rag-data-plane's judge path
+(`tests/eval/judge.py`), subject to the $10-per-run ceiling. Model chosen at M5.
+
+## 2026-12-11: M2 client, mock transport, and runner (accepted)
+
+Added `transport.py` (MockTransport is the built path; LiveTransport is written to the documented
+shapes but UNTESTED), `mock_agent.py` (a deterministic stand-in that emits documented API shapes),
+`mock_transport.py` (routes /v2/tickets, /trigger-agent, /messages, /knowledge-citations,
+/workflow-runs/search), and `runner.py` (create ticket, trigger, capture transcript, citations,
+workflow runs). `scripts/run_eval.py` writes a run artifact to eval/results/.
+
+Verified: `uv run pytest -m unit` passes (11 tests) and ruff is clean. A full run over 54 requests
+produces a stable content hash (0979150b) and a 41 KB artifact. M2 acceptance met.
+
+## 2026-12-11: Project approved, scope fixed
+
+Intent: an open, CI-gated evaluation harness for Serval's Help Desk Agent, over its public REST API
+and MCP server, as a portfolio artefact for the Software Engineer, Agent Systems role.
+
+Recorded owner answers (BUILD_BRIEF section 10):
+
+1. No Serval instance. Build and demo on the mock transport only; `live` is written to the
+   documented shapes but untested.
+2. Python 3.12 with uv, reusing rag-data-plane patterns.
+3. Showcase: static HTML Scorecard on GitHub Pages, linked from chetanchandane.github.io, plus a
+   narrated deck.
+4. Paid LLM judge approved, hard ceiling $10 per full run.
+5. MVP scope: answerable, unanswerable, action, should-escalate. Adversarial in M7.
+6. Timeline: three days build, day four to record.
+7. Repo name provisional: serval-agent-eval, public under chetanchandane.
+
+Open: final repo name; judge provider and model at M5.
+
+## 2026-12-11: M0 skeleton (accepted)
+
+Repo, `pyproject.toml`, pytest marker scheme, and stub docs created. Used a `src/` layout, so set
+`pythonpath = ["src"]` in pytest config. Verified: `uv sync` installs pytest and ruff,
+`uv run pytest -m unit` passes (1 test), `uv run ruff check .` is clean. M0 acceptance met.
+
+## 2026-12-11: M1 fixtures (accepted)
+
+Synthetic corpus written to `eval/golden/`: 10 knowledge docs (IT, HR, security, finance), 30
+answerable and 24 unanswerable requests, 10 historical tickets, and 3 personas. Loader is
+`src/serval_eval/fixtures.py`. Acceptance tests in `tests/test_fixtures.py` verify the schema, that
+every answerable request cites a doc that exists, that unanswerable requests carry no citation, and
+that ids and personas are consistent. Verified: `uv run pytest -m unit` passes (7 tests), ruff clean.
+
+Scope note: fixtures drop the temp file == test pattern concern; nothing here needs a network or a
+Serval instance. Action and should-escalate classes are added in M4, adversarial in M7.
+
