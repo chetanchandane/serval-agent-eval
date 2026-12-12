@@ -19,6 +19,21 @@ workflow runs). `scripts/run_eval.py` writes a run artifact to eval/results/.
 Verified: `uv run pytest -m unit` passes (11 tests) and ruff is clean. A full run over 54 requests
 produces a stable content hash (0979150b) and a 41 KB artifact. M2 acceptance met.
 
+## 2026-12-11: M3 deterministic scorers (accepted)
+
+Added `scorers/deterministic.py` (citation validity with the rag-data-plane verbatim-quote rule,
+resolution, escalation, abstain) and `scorers/metrics.py` (citation validity rate, answerable pass
+rate, abstain precision, escalation rate). Two bugs found and fixed while testing: the source
+parser kept a trailing period, and the metrics aggregator counted always-true placeholders, which
+deflated the rate. Fixed by making `applicable_check` gate which scores count.
+
+`scripts/run_eval.py` now writes a scored artifact with a metrics block.
+
+Verified: `uv run pytest -m unit` passes (16 tests), ruff clean, and a full run reports
+citation_validity=100.00%, answerable=100.00%, abstain_precision=100.00%, escalation=100.00%,
+0 failures (the mock agent is correct by construction, so the MVP classes clear the bar). M3
+acceptance met.
+
 ## 2026-12-11: Project approved, scope fixed
 
 Intent: an open, CI-gated evaluation harness for Serval's Help Desk Agent, over its public REST API
