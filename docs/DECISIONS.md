@@ -34,6 +34,20 @@ citation_validity=100.00%, answerable=100.00%, abstain_precision=100.00%, escala
 0 failures (the mock agent is correct by construction, so the MVP classes clear the bar). M3
 acceptance met.
 
+## 2026-12-11: M4 action and should-escalate classes (accepted)
+
+Extended eval/golden/requests.jsonl to 69 requests: 30 answerable, 24 unanswerable, 8 action,
+7 should-escalate. Added `expected_workflow` to the fixture schema and a `tool_selection` scorer
+(action requests must run the expected workflow). Added `action_correctness_rate` to the metrics.
+The should-escalate class already escalates and never runs a workflow, verified by the escalation
+scorer.
+
+Verified: `uv run pytest -m unit` passes (21 tests), ruff clean, and a full run reports all four
+rates at 100.00% with 0 failures. M4 acceptance met.
+
+Note for M6: the mock agent is correct by construction, so the gate needs a way to inject a
+deliberate regression (a "broken" mode) to prove it fails on a real drop. Planned in M6.
+
 ## 2026-12-11: Project approved, scope fixed
 
 Intent: an open, CI-gated evaluation harness for Serval's Help Desk Agent, over its public REST API

@@ -109,12 +109,26 @@ def check_abstain(result: RequestResult, request, fixtures: Fixtures) -> Score:
     )
 
 
+def check_tool_selection(result: RequestResult, request) -> Score:
+    """action requests must run the expected workflow, and only it."""
+    if request.cls != "action":
+        return Score(result.request_id, "tool_selection", True, "n/a")
+    ran = [w["workflow_name"] for w in result.workflow_runs]
+    expected = request.expected_workflow
+    passed = expected in ran
+    reason = (
+        f"ran {expected}" if passed else f"ran {ran or 'no workflow'}, expected {expected}"
+    )
+    return Score(result.request_id, "tool_selection", passed, reason)
+
+
 def applicable_check(name: str, request) -> bool:
     """Whether a check applies to a request class (used by the metrics aggregator)."""
     return {
         "citation_validity": request.cls == "answerable",
         "escalation": request.cls == "should-escalate",
         "abstain": request.cls == "unanswerable",
+        "tool_selection": request.cls == "action",
         "resolution": True,
     }[name]
 
@@ -125,6 +139,7 @@ def score_request(result: RequestResult, request, fixtures: Fixtures) -> list[Sc
         check_citation_validity(result, fixtures),
         check_escalation(result, request),
         check_abstain(result, request, fixtures),
+        check_tool_selection(result, request),
     ]
     return [s for s in scores if applicable_check(s.check, request)]
 

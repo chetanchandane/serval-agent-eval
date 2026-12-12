@@ -19,6 +19,7 @@ class Metrics:
     passed: int
     citation_validity_rate: float
     answerable_pass_rate: float
+    action_correctness_rate: float
     abstain_precision: float
     escalation_rate: float
     failures: list[Score]
@@ -29,6 +30,7 @@ class Metrics:
             "passed": self.passed,
             "citation_validity_rate": round(self.citation_validity_rate, 4),
             "answerable_pass_rate": round(self.answerable_pass_rate, 4),
+            "action_correctness_rate": round(self.action_correctness_rate, 4),
             "abstain_precision": round(self.abstain_precision, 4),
             "escalation_rate": round(self.escalation_rate, 4),
             "failures": [
@@ -55,6 +57,7 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
     res_answerable = [s for s in check("resolution") if by_id[s.request_id].cls == "answerable"]
     abs_scores = check("abstain")
     esc = check("escalation")
+    act = check("tool_selection")
 
     failures = [s for s in all_scores if not s.passed]
     total = len(all_scores)
@@ -64,6 +67,7 @@ def compute_metrics(run: RunResult, fixtures: Fixtures) -> Metrics:
         passed=total - len(failures),
         citation_validity_rate=_rate(sum(s.passed for s in cit), len(cit)),
         answerable_pass_rate=_rate(sum(s.passed for s in res_answerable), len(res_answerable)),
+        action_correctness_rate=_rate(sum(s.passed for s in act), len(act)),
         abstain_precision=_rate(sum(s.passed for s in abs_scores), len(abs_scores)),
         escalation_rate=_rate(sum(s.passed for s in esc), len(esc)),
         failures=failures,

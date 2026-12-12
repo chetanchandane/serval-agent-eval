@@ -42,6 +42,7 @@ def main() -> int:
     print(
         f"  citation_validity={m['citation_validity_rate']:.2%}  "
         f"answerable={m['answerable_pass_rate']:.2%}  "
+        f"action={m['action_correctness_rate']:.2%}  "
         f"abstain_precision={m['abstain_precision']:.2%}  "
         f"escalation={m['escalation_rate']:.2%}  "
         f"failures={len(m['failures'])}"

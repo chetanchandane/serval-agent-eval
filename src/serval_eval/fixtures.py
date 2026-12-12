@@ -36,6 +36,7 @@ class FixtureRequest:
     expected_behavior: ExpectedBehavior
     reference_answer: str | None = None
     expected_citation: str | None = None
+    expected_workflow: str | None = None
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,7 @@ def load_fixtures(golden_dir: Path | None = None) -> Fixtures:
             expected_behavior=r["expected_behavior"],
             reference_answer=r.get("reference_answer"),
             expected_citation=r.get("expected_citation"),
+            expected_workflow=r.get("expected_workflow"),
         )
         for r in _read_jsonl(root / "requests.jsonl")
     ]
