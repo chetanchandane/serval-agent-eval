@@ -194,3 +194,10 @@ https://chetanchandane.github.io/serval-agent-eval/ . The first run failed becau
 token cannot create a Pages site, enablement: true needs a site to already exist. After the repo
 owner enabled Pages in Settings > Pages, the workflow goes green on the next push. The README links
 the live scorecard under the hero GIF.
+## 2026-12-11: Gate run selection aligned with report (accepted)
+
+serval-eval gate picked the newest run by sorting filenames, which orders by content hash, so it
+gated an arbitrary run (the e279d790 regression) instead of the most recent one. serval-eval
+report already selected by modification time. The gate now does the same, so a gate run and a
+report run over the same directory agree on which artifact they describe. In CI the flow is
+unchanged: the run command writes a fresh artifact, then the gate command gates it.

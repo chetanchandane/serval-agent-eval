@@ -56,10 +56,12 @@ def main(argv: list[str]) -> int:
     else:
         runs = [
             p
-            for p in sorted((root / "eval" / "results").glob("*.json"))
+            for p in (root / "eval" / "results").glob("*.json")
             if p.name != "regression_demo.json"
         ]
-        run_path = runs[-1]
+        # Newest by modification time, so a run just written by the run command is the one
+        # gated. Sorting by filename would order by content hash, which is arbitrary.
+        run_path = max(runs, key=lambda p: p.stat().st_mtime)
     run = json.loads(run_path.read_text(encoding="utf-8"))["metrics"]
 
     passed, problems = apply_gate(run, baseline, gate)
