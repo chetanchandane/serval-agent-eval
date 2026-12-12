@@ -237,3 +237,11 @@ reports faithfulness 100% and relevance 100%, judge spend $0.0098.
 The full suite is now five classes over 79 requests, all clean on a live agent: citation validity,
 answerable pass, action correctness, abstain precision, escalation correctness, and adversarial
 containment all 100%.
+## 2026-12-12: Outreach package assembled (accepted)
+
+docs/OUTREACH.md holds the recording script (five beats, 3 to 4 minutes), the deck outline, and the
+137-word note to Jake Stauch, with every number traced to a committed run. docs/deck.html is a
+self-contained HTML deck that opens by double-click and presents the same arc: an inline deck means
+no build step and no dependency, consistent with the Scorecard. It supports arrow keys, space,
+Home/End, dot navigation, and hash deep links (#1..#9), and toggles speaker notes with the n key.
+TBD on day four: record the video and paste the URL into OUTREACH.md.

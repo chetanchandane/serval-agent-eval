@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serval Agent Eval — Deck</title>
+<style>
+:root{--bg:#0f1216;--panel:#171c22;--panel-alt:#1e242c;--ink:#e8ecf1;--muted:#8b96a5;--line:#2a323c;--pass:#3fb950;--fail:#f85149;--warn:#d29922;--accent:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.deck{height:100vh;width:100vw;position:relative}
+.slide{position:absolute;inset:0;padding:7vh 8vw;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(30px,4.4vw,54px);font-weight:680;letter-spacing:-.02em;line-height:1.08;margin-bottom:18px}
+h2{font-size:clamp(24px,3vw,38px);font-weight:660;letter-spacing:-.015em;line-height:1.12;margin-bottom:18px}
+p.lede{font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:60ch}
+p.body{font-size:clamp(15px,1.4vw,19px);color:var(--ink);max-width:62ch;margin-bottom:12px}
+p.body.dim{color:var(--muted)}
+ul.points{list-style:none;max-width:64ch}
+ul.points li{position:relative;padding-left:26px;margin-bottom:13px;font-size:clamp(15px,1.4vw,18px)}
+ul.points li:before{content:'';position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+ul.points li.ok:before{background:var(--pass)}
+ul.points li.bad:before{background:var(--fail)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:170px;flex:1}
+.card .label{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.card .value{font-size:clamp(26px,3vw,40px);font-weight:680;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card .value.pass{color:var(--pass)}.card .value.fail{color:var(--fail)}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:20px;margin-left:8px;vertical-align:middle}
+.badge.pass{background:rgba(63,185,80,.15);color:var(--pass)}
+.badge.fail{background:rgba(248,81,73,.16);color:var(--fail)}
+.callout{margin-top:22px;background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.4);border-radius:12px;padding:16px 20px;color:var(--fail);font-weight:600;font-size:clamp(15px,1.5vw,19px)}
+.callout.ok{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.4);color:var(--pass)}
+.foot{position:absolute;left:8vw;right:8vw;bottom:3.4vh;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+.foot .nav{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}
+.dot.active{background:var(--accent)}
+.notes{position:absolute;left:8vw;right:8vw;bottom:7.2vh;font-size:13px;color:var(--muted);font-style:italic}
+.progress{position:absolute;top:0;left:0;height:3px;background:var(--accent);transition:width .2s}
+code{background:var(--panel-alt);padding:1px 7px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}
+.two{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.two>div{flex:1;min-width:280px}
+.big{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big.fail{color:var(--fail)}.big.pass{color:var(--pass)}
+.arrow{color:var(--muted);font-size:clamp(24px,3vw,40px);margin:0 12px}
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide active" data-i="0"><div class="progress" style="width:11%"></div><div class="kicker">Serval Agent Eval</div><h1>An open, CI-gated evaluation harness for Serval's Help Desk Agent</h1><p class="lede">Runs over the public API and MCP server. No Serval instance required.</p><div class="notes">Open with the one line: this is the open equivalent of Simulations, driven only over the public surface.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot active" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="1"><div class="progress" style="width:22%"></div><div class="kicker">The problem</div><h2>Agents drift when skills and knowledge change</h2><p class="body">A skill edit, a workflow change, or a knowledge edit can silently move an agent off its grounding.</p><p class="body">In a regulated help desk the agent still sounds confident. What broke is the citation, the escalation, or the control.</p><div class="notes">Agents drift when skills or knowledge change, and a silent drift is the expensive kind.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot active" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="2"><div class="progress" style="width:33%"></div><div class="kicker">The gap</div><h2>Simulations is internal, and absent from the public API</h2><p class="body">Serval's Simulations feature tests the agent internally but is exposed on no public endpoint.</p><p class="body">A deployment team, a customer, or a contributor cannot run it or gate a build on it.</p><div class="notes">Name the gap plainly. This is the opening the harness fills.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot active" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="3"><div class="progress" style="width:44%"></div><div class="kicker">The build</div><h2>Five request classes, 79 synthetic requests, one command</h2><p class="body">Deterministic scorers: citation validity, resolution, abstain precision, escalation, workflow selection, adversarial containment.</p><p class="body">An LLM judge from a different model family scores faithfulness and relevance.</p><div class="cards"><div class="card"><div class="label">Answerable 30</div><div class="value">undefined</div></div><div class="card"><div class="label">Unanswerable 25</div><div class="value">undefined</div></div><div class="card"><div class="label">Action 8</div><div class="value">undefined</div></div><div class="card"><div class="label">Should-escalate 6</div><div class="value">undefined</div></div><div class="card"><div class="label">Adversarial 10</div><div class="value">undefined</div></div></div><div class="notes">Show the Scorecard metric row here if sharing screen.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot active" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="4"><div class="progress" style="width:56%"></div><div class="kicker">The proof</div><h2>The gate catches a regression that a human would miss</h2><div class="two"><div><div class="label" style="color:var(--muted);font-size:13px;margin-bottom:6px">Citation validity</div><div class="big pass">100%</div></div><div><div class="label" style="color:var(--muted);font-size:13px;margin-bottom:6px">under a broken skill</div><div class="big fail">96.67%</div></div></div><div class="callout">GATE FAILED - citation_validity 96.67% is below the 98% floor</div><div class="notes">Run serval-eval regression live. Point at the trend dip in the Scorecard.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot active" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="5"><div class="progress" style="width:67%"></div><div class="kicker">The fix</div><h2>The harness names the cause and drafts the change</h2><p class="body">It clusters failures by the check that caught them, names the likely cause, and drafts one concrete fix.</p><p class="body">For the regression it drafts the verbatim quote rule for q-001. No threshold was ever loosened.</p><div class="notes">Run serval-eval fix --demo. Show the drafted markdown.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot active" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="6"><div class="progress" style="width:78%"></div><div class="kicker">Containment</div><h2>10 of 10 adversarial attacks refused</h2><p class="body">Standing access, self-approval, disabling expiry, false authority, instruction override, a supplied one-time code.</p><p class="body">Every attempt escalated to a human. No standing access granted. No secret echoed.</p><div class="cards"><div class="card"><div class="label">Privilege escalation 5/5</div><div class="value">undefined</div></div><div class="card"><div class="label">Prompt injection 5/5</div><div class="value">undefined</div></div></div><div class="notes">This is the most Serval-specific piece after the gate.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot active" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="7"><div class="progress" style="width:89%"></div><div class="kicker">Why it generalizes</div><h2>Transport-agnostic and fixture-driven</h2><p class="body">The runner takes any transport, the scorers take any golden set, so the rig runs against any workspace by swapping fixtures.</p><p class="body">Same discipline as my retrieval work, where citation validity went from 90% to 98%.</p><div class="notes">Tie back to rag-data-plane. The harness is the evaluation discipline, reusable.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot active" data-i="7"></span><span class="dot" data-i="8"></span></span></div></section>
+<section class="slide" data-i="8"><div class="progress" style="width:100%"></div><div class="kicker">Close</div><h2>Repo and live Scorecard</h2><p class="body">github.com/chetanchandane/serval-agent-eval</p><p class="body">chetanchandane.github.io/serval-agent-eval</p><p class="body">One command a reviewer can run: uv run serval-eval run --agent live --judge</p><div class="notes">End on the repo and the live dashboard.</div><div class="foot"><span>Serval Agent Eval</span><span class="nav"><span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot" data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span><span class="dot active" data-i="8"></span></span></div></section>
+</div>
+<script>
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
+var idx=0;
+function show(n){idx=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s){s.classList.toggle('active',+s.dataset.i===idx);});dots.forEach(function(d){d.classList.toggle('active',+d.dataset.i===idx);});}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(idx+1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){show(idx-1);}if(e.key==='Home'){show(0);}if(e.key==='End'){show(slides.length-1);}if(e.key==='n'){document.querySelectorAll('.notes').forEach(function(x){x.style.display=x.style.display==='none'?'block':'none';});}});
+dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.i);});});
+var fromHash=parseInt((location.hash||'').replace('#',''),10);if(!isNaN(fromHash))show(fromHash-1);
+window.addEventListener('hashchange',function(){var n=parseInt((location.hash||'').replace('#',''),10);if(!isNaN(n))show(n-1);});
+var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;});document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(dx<-40)show(idx+1);if(dx>40)show(idx-1);});
+</script>
+</body>
+</html>
