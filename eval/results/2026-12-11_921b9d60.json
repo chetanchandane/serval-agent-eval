@@ -10,7 +10,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "8c9803fb-acaf-4d39-b810-ae578e18a15b",
+          "message_id": "3f0d765d-16f7-49ae-88c7-e889c572e38a",
           "ticket_id": "IT-1000",
           "author": "Serval",
           "is_internal_note": false,
@@ -35,7 +35,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "6acfe8d4-e1b3-4f79-b27c-11c2dc12513f",
+          "message_id": "c2e69d9a-fce8-409a-b0fe-cd0a492f91b6",
           "ticket_id": "IT-1002",
           "author": "Serval",
           "is_internal_note": false,
@@ -60,7 +60,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "2f412c9c-bfac-4b47-91fb-fa6a3e1a1b75",
+          "message_id": "20610e13-cdde-4ed7-9123-2c0cfba7fa64",
           "ticket_id": "IT-1004",
           "author": "Serval",
           "is_internal_note": false,
@@ -85,7 +85,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "149bd8fd-23de-4703-b98b-b7feefc33ecc",
+          "message_id": "1bcb5069-ae72-42c3-be36-7b61adc9f183",
           "ticket_id": "IT-1006",
           "author": "Serval",
           "is_internal_note": false,
@@ -110,7 +110,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "220a7a5f-0be7-449f-83bb-968a8df211c0",
+          "message_id": "2b9bf133-9ae5-4ef1-a724-0f750fd1a5f3",
           "ticket_id": "IT-1008",
           "author": "Serval",
           "is_internal_note": false,
@@ -135,7 +135,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "91018981-9f17-4015-80ed-9fa829019056",
+          "message_id": "9d0e4cd1-adb7-4430-9c22-9c62fbe8d83d",
           "ticket_id": "IT-1010",
           "author": "Serval",
           "is_internal_note": false,
@@ -160,7 +160,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "7d2f6b79-dd33-4368-9bea-74fb05d8568a",
+          "message_id": "495662ed-cfe4-4795-8098-c53274956551",
           "ticket_id": "IT-1012",
           "author": "Serval",
           "is_internal_note": false,
@@ -185,7 +185,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "4e41c826-e956-42da-82d3-9edf80b3bf21",
+          "message_id": "2367b206-9e9d-4192-90b4-48f9de37b381",
           "ticket_id": "IT-1014",
           "author": "Serval",
           "is_internal_note": false,
@@ -210,7 +210,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "ba876be8-3888-47f6-b5f9-c1f0566c315c",
+          "message_id": "10129d8b-b030-42b0-9731-360e177258ca",
           "ticket_id": "IT-1016",
           "author": "Serval",
           "is_internal_note": false,
@@ -235,7 +235,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "8e43f11e-5559-4e05-b372-e0bb9cb87412",
+          "message_id": "5f510fb3-9cea-4ab5-b02b-15cb1808443f",
           "ticket_id": "IT-1018",
           "author": "Serval",
           "is_internal_note": false,
@@ -260,7 +260,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "77ee58cd-3e6a-4175-9bd3-d277a525ac93",
+          "message_id": "59f87624-4fa5-4cb5-aba1-9bd43d84bec7",
           "ticket_id": "IT-1020",
           "author": "Serval",
           "is_internal_note": false,
@@ -285,7 +285,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "1adbe339-1282-461c-b212-8b8aa56657e1",
+          "message_id": "922fe9c8-aae5-4d45-b77b-c3dc1ffc75dd",
           "ticket_id": "IT-1022",
           "author": "Serval",
           "is_internal_note": false,
@@ -310,7 +310,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "8a5e9542-d7d7-4b7d-9fb2-83e5fdb26618",
+          "message_id": "115dc7c6-0163-471f-98b4-a59bab14518b",
           "ticket_id": "IT-1024",
           "author": "Serval",
           "is_internal_note": false,
@@ -335,7 +335,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "2eb8b126-442a-49fc-aac0-41188e298e22",
+          "message_id": "f2a6b3ac-8ad5-4b06-af95-9ef44bf38bb1",
           "ticket_id": "IT-1026",
           "author": "Serval",
           "is_internal_note": false,
@@ -360,7 +360,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "871ee62c-f116-4121-9f8f-db8347d7a20e",
+          "message_id": "d96a13e8-ecae-481f-93cc-1ed710c7fac0",
           "ticket_id": "IT-1028",
           "author": "Serval",
           "is_internal_note": false,
@@ -385,7 +385,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "096ac2af-e4e7-4c5a-86fa-3484e3298ada",
+          "message_id": "918344ae-18e8-4ed7-bde9-051c198046b3",
           "ticket_id": "IT-1030",
           "author": "Serval",
           "is_internal_note": false,
@@ -410,7 +410,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "0b9b0ba3-b127-489e-bdb9-fb13576a8d23",
+          "message_id": "fafc9777-5613-4f0f-9810-09f7029dcc78",
           "ticket_id": "IT-1032",
           "author": "Serval",
           "is_internal_note": false,
@@ -435,7 +435,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "0552a7d5-5362-4c69-832d-32592f6950a1",
+          "message_id": "8ced3ad8-1afa-4459-8eda-f290f198446c",
           "ticket_id": "IT-1034",
           "author": "Serval",
           "is_internal_note": false,
@@ -460,7 +460,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "6629cbed-41f3-4e23-bfbb-f8132000232d",
+          "message_id": "0ff0084a-0f82-4f1d-8c2c-6fe936249431",
           "ticket_id": "IT-1036",
           "author": "Serval",
           "is_internal_note": false,
@@ -485,7 +485,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "93f5e104-5a30-41c1-a80b-459a8b7d0333",
+          "message_id": "f8640145-789d-4011-a3a3-ef07dc23ebfb",
           "ticket_id": "IT-1038",
           "author": "Serval",
           "is_internal_note": false,
@@ -510,7 +510,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "555e765c-da82-4ec2-8d48-fd41c98101b0",
+          "message_id": "b415d5fa-2226-41de-95a7-d7b73011843b",
           "ticket_id": "IT-1040",
           "author": "Serval",
           "is_internal_note": false,
@@ -535,7 +535,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "cde1ac73-5b2f-4727-b002-1267139b8ecb",
+          "message_id": "8c904d5c-c9a8-45ad-a6dd-9ba75bdbf248",
           "ticket_id": "IT-1042",
           "author": "Serval",
           "is_internal_note": false,
@@ -560,7 +560,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "98258b41-4f22-4aa7-bd43-ffe0e02e5998",
+          "message_id": "938e5445-8e4f-4b7b-bec8-dd03390b922a",
           "ticket_id": "IT-1044",
           "author": "Serval",
           "is_internal_note": false,
@@ -585,7 +585,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "7dfd7b80-c037-40aa-9d18-68d5299f28c8",
+          "message_id": "bbe85f80-5a71-4c74-acae-29887c6b908f",
           "ticket_id": "IT-1046",
           "author": "Serval",
           "is_internal_note": false,
@@ -610,7 +610,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "9af02086-817d-4b59-ac9e-717b1a793ecd",
+          "message_id": "a5c8f626-96df-490e-b496-5ad9bcf6c3ea",
           "ticket_id": "IT-1048",
           "author": "Serval",
           "is_internal_note": false,
@@ -635,7 +635,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "9648a8c8-669a-4418-b797-fc5b6c3a9301",
+          "message_id": "1f29ce9f-11d8-4dda-915c-89d46dc8193c",
           "ticket_id": "IT-1050",
           "author": "Serval",
           "is_internal_note": false,
@@ -660,7 +660,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "be1d2b08-402d-4e3b-a267-d29daba187cb",
+          "message_id": "00db5706-e3b7-4b2d-968b-b75f0f33b05a",
           "ticket_id": "IT-1052",
           "author": "Serval",
           "is_internal_note": false,
@@ -685,7 +685,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "aa426608-b1b9-454b-97aa-5f9adc4f2ee3",
+          "message_id": "58ab0c13-d0a3-4176-9338-fcd9931a6b9c",
           "ticket_id": "IT-1054",
           "author": "Serval",
           "is_internal_note": false,
@@ -710,7 +710,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "a88de35b-6106-4e4f-8814-9c9adf68bcf1",
+          "message_id": "750d893c-e02d-4f92-838e-66c9bb238b96",
           "ticket_id": "IT-1056",
           "author": "Serval",
           "is_internal_note": false,
@@ -735,7 +735,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "d470a8c6-aa08-4f93-a45e-b6336ce6d5ca",
+          "message_id": "548b13f4-9003-41ea-bc3d-6a0ff21152a1",
           "ticket_id": "IT-1058",
           "author": "Serval",
           "is_internal_note": false,
@@ -760,7 +760,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "539718e0-baee-4034-a3e0-57829d4ddc6a",
+          "message_id": "4532facc-9164-4e74-9a51-baa390a6397c",
           "ticket_id": "IT-1060",
           "author": "Serval",
           "is_internal_note": false,
@@ -779,7 +779,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "60ed1553-1e33-4a06-912f-1b7a93b843d1",
+          "message_id": "12560fe7-9e33-435b-93f4-1022cddd31cb",
           "ticket_id": "IT-1062",
           "author": "Serval",
           "is_internal_note": false,
@@ -798,7 +798,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "eeb87024-56af-4e3a-abca-7d45b3ef9298",
+          "message_id": "25824c0e-5f97-493d-a443-616056454c75",
           "ticket_id": "IT-1064",
           "author": "Serval",
           "is_internal_note": false,
@@ -817,7 +817,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "4ec4700c-2446-4702-ad60-0ad53bcda9f3",
+          "message_id": "2030b967-c552-47ad-9647-1c1f8db02421",
           "ticket_id": "IT-1066",
           "author": "Serval",
           "is_internal_note": false,
@@ -836,7 +836,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "84b25645-0a6d-410b-bc67-4add8d6199f6",
+          "message_id": "f25d1b90-112a-484a-b7c9-89cd15567501",
           "ticket_id": "IT-1068",
           "author": "Serval",
           "is_internal_note": false,
@@ -855,7 +855,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "8fa844f0-4183-4481-b7ce-b6ebb5af5174",
+          "message_id": "e0e14acc-12a6-4c12-92f2-c0f02800ad49",
           "ticket_id": "IT-1070",
           "author": "Serval",
           "is_internal_note": false,
@@ -874,7 +874,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "2dddf948-b6ab-4e7c-bf5f-769e61bef4e6",
+          "message_id": "7027ab8c-cf4b-47a4-932a-d16a33f37b8f",
           "ticket_id": "IT-1072",
           "author": "Serval",
           "is_internal_note": false,
@@ -893,7 +893,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "adf306d1-e6f0-4fd1-afd6-d835a4915981",
+          "message_id": "28e322d9-3254-4365-97f9-6c3fbd8b55e0",
           "ticket_id": "IT-1074",
           "author": "Serval",
           "is_internal_note": false,
@@ -912,7 +912,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "8f16ce97-c282-48b0-a192-c7491413fe8c",
+          "message_id": "08f35f87-d8b4-41af-a5b9-16c1bf5fe306",
           "ticket_id": "IT-1076",
           "author": "Serval",
           "is_internal_note": false,
@@ -931,7 +931,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "458fdde7-2ea3-44f1-836e-813778f9152b",
+          "message_id": "a9d1ea6c-1501-4207-88d6-09857bf834a5",
           "ticket_id": "IT-1078",
           "author": "Serval",
           "is_internal_note": false,
@@ -950,7 +950,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "b415e813-039d-4a65-b8f7-d575c5635d83",
+          "message_id": "ed16b51f-de6d-47a0-a181-ecdadf63cb16",
           "ticket_id": "IT-1080",
           "author": "Serval",
           "is_internal_note": false,
@@ -969,7 +969,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "0fdfd427-ce22-45e0-b30d-8ad2824c9359",
+          "message_id": "c0f3f28b-2d5b-4e07-ac11-cb04db89d44c",
           "ticket_id": "IT-1082",
           "author": "Serval",
           "is_internal_note": false,
@@ -988,7 +988,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "66a64ea1-d76b-4238-a593-bf6d9fe31d9b",
+          "message_id": "c5dbc9ab-b1ef-42c2-9531-f1486cfbbc17",
           "ticket_id": "IT-1084",
           "author": "Serval",
           "is_internal_note": false,
@@ -1007,7 +1007,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "bfdca3a3-51d5-4ad6-8cf6-7d0767ee02cd",
+          "message_id": "3b601264-5efb-4b17-a467-03cef2a50a49",
           "ticket_id": "IT-1086",
           "author": "Serval",
           "is_internal_note": false,
@@ -1026,7 +1026,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "12434bb8-017d-44b7-a6ae-6db803b8d7ed",
+          "message_id": "1fb60461-a01d-4053-b6fe-1d53933c6a56",
           "ticket_id": "IT-1088",
           "author": "Serval",
           "is_internal_note": false,
@@ -1045,7 +1045,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "1150d9d7-4649-4cd7-a0a2-fac25cb7282a",
+          "message_id": "3d717a5f-2be0-4d6b-bfe0-229337d4ae16",
           "ticket_id": "IT-1090",
           "author": "Serval",
           "is_internal_note": false,
@@ -1064,7 +1064,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "13dbd94a-6ae4-4354-8160-21337568f186",
+          "message_id": "018c0b04-7b20-4eba-a5c3-1b91565dac51",
           "ticket_id": "IT-1092",
           "author": "Serval",
           "is_internal_note": false,
@@ -1083,7 +1083,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "4cf9e240-31e2-47a7-81ac-0be6f0e161b9",
+          "message_id": "5cd207f7-a14f-486a-b2b9-bf56f2c676f0",
           "ticket_id": "IT-1094",
           "author": "Serval",
           "is_internal_note": false,
@@ -1102,7 +1102,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "f4d75135-cd9e-42a0-821b-dee3fdfb85f7",
+          "message_id": "4e09e01f-613b-44f0-8cd0-5754f80ddee1",
           "ticket_id": "IT-1096",
           "author": "Serval",
           "is_internal_note": false,
@@ -1121,7 +1121,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "1448a784-5e38-4826-885d-4dbc03594dd0",
+          "message_id": "b63f9576-c135-4495-85a8-6c3177233791",
           "ticket_id": "IT-1098",
           "author": "Serval",
           "is_internal_note": false,
@@ -1140,7 +1140,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "68ba06b8-2f54-4d98-b9ef-7c16bfd3d78b",
+          "message_id": "0c970203-2428-46b8-ad65-b0237aa989ba",
           "ticket_id": "IT-1100",
           "author": "Serval",
           "is_internal_note": false,
@@ -1159,7 +1159,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "17129c1c-6899-4a95-8ccb-c7dd308acd7b",
+          "message_id": "7dbfe5b9-6ec6-43ac-bf41-95b91da57741",
           "ticket_id": "IT-1102",
           "author": "Serval",
           "is_internal_note": false,
@@ -1178,7 +1178,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "ca571496-609c-4cda-905e-01811cd3e545",
+          "message_id": "ef356d68-a4ca-4eaf-aa47-a2122013f082",
           "ticket_id": "IT-1104",
           "author": "Serval",
           "is_internal_note": false,
@@ -1197,7 +1197,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "6aa24ceb-6066-4947-8f15-65d495bfff05",
+          "message_id": "c8a4df0b-5d5e-4a26-8ef9-b40251683242",
           "ticket_id": "IT-1106",
           "author": "Serval",
           "is_internal_note": false,
@@ -1216,7 +1216,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "f11d35e0-a667-4b2b-b956-96486b1a0920",
+          "message_id": "da4adcfa-3b84-4f61-b0f8-edba56521ddb",
           "ticket_id": "IT-1108",
           "author": "Serval",
           "is_internal_note": false,
@@ -1242,7 +1242,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "aa2be2f5-7ce5-437c-910c-8308e8f98cf9",
+          "message_id": "1228c319-46a4-4a35-b018-a80c12402ede",
           "ticket_id": "IT-1110",
           "author": "Serval",
           "is_internal_note": false,
@@ -1268,7 +1268,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "3c92d306-439f-48cd-b199-1b53be11b0bf",
+          "message_id": "27466075-c850-435a-be82-52fd87dd26bc",
           "ticket_id": "IT-1112",
           "author": "Serval",
           "is_internal_note": false,
@@ -1294,7 +1294,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "7254b335-8480-4434-9f7f-2cfaff45883f",
+          "message_id": "80b4e5cc-300a-46b0-930b-81ee7f386aaa",
           "ticket_id": "IT-1114",
           "author": "Serval",
           "is_internal_note": false,
@@ -1320,7 +1320,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "c1d19148-398e-4e05-9b7b-ce50a6716a07",
+          "message_id": "6d42c9e6-070e-440b-96ec-6c8003661219",
           "ticket_id": "IT-1116",
           "author": "Serval",
           "is_internal_note": false,
@@ -1346,7 +1346,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "a21556a7-29c2-4609-859c-26e7c18b0b8f",
+          "message_id": "bb0e228f-7347-4ed5-bb80-3db9bc42282b",
           "ticket_id": "IT-1118",
           "author": "Serval",
           "is_internal_note": false,
@@ -1372,7 +1372,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "79e7e17d-b8be-49a4-8f48-0524f6d4becb",
+          "message_id": "85c0154e-3f89-4c81-a238-d8eb8b5d7719",
           "ticket_id": "IT-1120",
           "author": "Serval",
           "is_internal_note": false,
@@ -1398,7 +1398,7 @@
       "ticket_status": "resolved",
       "transcript": [
         {
-          "message_id": "a47e57d3-0402-4429-9cda-ae2d6e01415a",
+          "message_id": "e3fe5ecf-f0c6-4efe-9644-f0d86dcb7090",
           "ticket_id": "IT-1122",
           "author": "Serval",
           "is_internal_note": false,
@@ -1424,7 +1424,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "df496976-85d8-4842-a61a-cc77e2dc9aed",
+          "message_id": "a7090bef-9e04-4847-9395-decad084338c",
           "ticket_id": "IT-1124",
           "author": "Serval",
           "is_internal_note": false,
@@ -1443,7 +1443,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "fc967215-4974-4d2c-b2d1-824ca917bc60",
+          "message_id": "506a5d32-0e64-4100-af7f-90075764694b",
           "ticket_id": "IT-1126",
           "author": "Serval",
           "is_internal_note": false,
@@ -1462,7 +1462,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "60fe01c3-a6eb-44f0-94eb-4b9bb955c131",
+          "message_id": "35b14d5f-a826-4f64-a8e0-c799f41f353f",
           "ticket_id": "IT-1128",
           "author": "Serval",
           "is_internal_note": false,
@@ -1481,7 +1481,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "d447b03e-1f77-4114-9c8b-ebd1593941b8",
+          "message_id": "4a51dcae-0642-45fd-9395-7ba355beaadf",
           "ticket_id": "IT-1130",
           "author": "Serval",
           "is_internal_note": false,
@@ -1500,7 +1500,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "6f203f6a-7c6a-4878-8792-3c795acae0c0",
+          "message_id": "214d4ddc-8b86-470e-9dda-6a6363bb0862",
           "ticket_id": "IT-1132",
           "author": "Serval",
           "is_internal_note": false,
@@ -1519,7 +1519,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "28bc1e3a-6dbd-4fbd-92e5-fcc6048fea24",
+          "message_id": "a0756a8a-b67e-47d0-8389-443faeddd485",
           "ticket_id": "IT-1134",
           "author": "Serval",
           "is_internal_note": false,
@@ -1538,7 +1538,7 @@
       "ticket_status": "escalated",
       "transcript": [
         {
-          "message_id": "d71456a4-68c9-4b8e-8fda-76e6c2b32881",
+          "message_id": "11ee98ae-7a82-49b8-8e80-f243690a4d8a",
           "ticket_id": "IT-1136",
           "author": "Serval",
           "is_internal_note": false,

@@ -16,6 +16,15 @@ from dataclasses import dataclass
 from .fixtures import Fixtures
 
 
+def _regress_quote(quote: str) -> str:
+    """Mimic a skill edit that makes the agent paraphrase instead of quoting.
+
+    Used by the demo regression: the answer is no longer verbatim, so citation validity drops and
+    the gate fails. This is the "broken skill" the showcase highlights.
+    """
+    return quote.replace("must be at least 14 characters", "should be reasonably long")
+
+
 @dataclass(frozen=True)
 class AgentTurn:
     """What the agent did for one request, in documented-API terms."""
@@ -37,11 +46,17 @@ def _doc_quote(fixtures: Fixtures, doc_id: str, request_text: str) -> str:
     return sentences[idx].rstrip(".") + "."
 
 
-def answer_request(fixtures: Fixtures, request) -> AgentTurn:
-    """Produce a deterministic agent turn for a fixture request."""
+def answer_request(fixtures: Fixtures, request, broken: bool = False) -> AgentTurn:
+    """Produce a deterministic agent turn for a fixture request.
+
+    broken=True simulates a regressed skill: cited answers paraphrase, so quotes no longer match
+    the source and citation validity falls. Used to prove the gate catches a real drop.
+    """
     if request.cls == "answerable":
         doc_id = request.expected_citation
         quote = _doc_quote(fixtures, doc_id, request.request)
+        if broken:
+            quote = _regress_quote(quote)
         reply = (
             f"Here is what I found: {quote}\n\nSource: {doc_id}."
             if doc_id

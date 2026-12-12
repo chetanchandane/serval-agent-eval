@@ -1,0 +1,25 @@
+name: eval
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - name: Unit tests
+        run: uv run pytest -m unit -q
+      - name: Lint
+        run: uv run ruff check .
+      - name: Run eval (mock transport)
+        run: uv run serval-eval run
+      - name: Apply gate
+        run: uv run serval-eval gate
+      - name: Prove the gate catches a regression
+        run: uv run serval-eval regression
+

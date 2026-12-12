@@ -22,17 +22,27 @@ customer, a contributor) could run and gate in CI.
 
 ## Measured
 
-_Filled in as milestones land. Every number links to the committed result that produced it._
+Measured on the synthetic suite (69 requests: 30 answerable, 24 unanswerable, 8 action,
+7 should-escalate) over the **mock transport**. The mock agent is correct by construction, so the
+baseline sits at 100% and the story is the gate catching a regression.
 
 | What | Result | Where |
 | --- | --- | --- |
-| Citation validity | TBD | M3 |
-| Answerable pass rate | TBD | M3 |
-| Unanswerable abstain precision | TBD | M3 |
-| Action correctness (right workflow ran) | TBD | M4 |
-| Escalation correctness | TBD | M4 |
-| Faithfulness / answer relevance (judge) | TBD | M5 |
-| Gate behavior | TBD | M6 |
+| Citation validity | 100.00% baseline, drops to 96.67% under a broken skill, gate fails | eval/results/ |
+| Answerable pass rate | 100.00% | eval/results/ |
+| Action correctness (right workflow ran) | 100.00% | eval/results/ |
+| Unanswerable abstain precision | 100.00% | eval/results/ |
+| Escalation correctness | 100.00% | eval/results/ |
+| Faithfulness / answer relevance (judge) | wired, Bedrock, budget-capped at $10/run | src/serval_eval/scorers/judge.py |
+| Gate behavior | passes a clean run, fails the regression demo | eval/gate.json |
+
+Reproduce:
+
+~~~bash
+uv run serval-eval run         # writes a scored artifact, prints the rates
+uv run serval-eval gate        # applies eval/gate.json to the newest artifact
+uv run serval-eval regression  # broken-skill demo; shows the gate failing
+~~~
 
 ## Quick start
 

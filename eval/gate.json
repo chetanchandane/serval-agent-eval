@@ -1,0 +1,13 @@
+{
+  "baseline": "2026-12-11_921b9d60.json",
+  "thresholds": {
+    "citation_validity_rate": 0.98,
+    "answerable_pass_rate": 0.97,
+    "action_correctness_rate": 0.97,
+    "abstain_precision": 0.90,
+    "escalation_rate": 0.97,
+    "max_relative_drop": 0.03
+  },
+  "note": "Fails a run if an absolute floor is missed, or if any rate drops more than max_relative_drop below the baseline. Mirrors rag-data-plane's gate discipline."
+}
+

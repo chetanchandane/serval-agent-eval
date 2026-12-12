@@ -25,8 +25,9 @@ from .transport import Response
 
 
 class MockTransport:
-    def __init__(self, fixtures: Fixtures) -> None:
+    def __init__(self, fixtures: Fixtures, broken: bool = False) -> None:
         self._fixtures = fixtures
+        self._broken = broken
         self._requests_by_id = {r.id: r for r in fixtures.requests}
         self._tickets: dict[str, dict] = {}
         self._messages: dict[str, list[dict]] = {}
@@ -112,7 +113,7 @@ class MockTransport:
         if req is None:
             return Response(400, {"error": f"unknown fixture_request_id {fixture_id!r}"})
 
-        turn = answer_request(self._fixtures, req)
+        turn = answer_request(self._fixtures, req, broken=self._broken)
         msgs = self._turn_to_messages(ticket_id, turn)
         self._messages[ticket_id].extend(msgs)
 
