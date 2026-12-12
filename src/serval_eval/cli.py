@@ -186,6 +186,28 @@ def cmd_doctor() -> int:
     return 0
 
 
+def cmd_report(argv: list[str]) -> int:
+    from .report import build_report
+
+    results_dir = ROOT / "eval" / "results"
+    runs = [
+        p
+        for p in sorted(results_dir.glob("*.json"))
+        if p.name != "regression_demo.json"
+    ]
+    if not runs:
+        print("no runs found; run `uv run serval-eval run` first", file=sys.stderr)
+        return 1
+    run_path = Path(argv[0]) if argv else max(runs, key=lambda p: p.stat().st_mtime)
+    html = build_report(run_path, ROOT / "eval" / "gate.json", results_dir)
+    out = ROOT / "report" / "scorecard.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)}  ({len(html):,} bytes)")
+    print(f"  source run: {run_path.name}")
+    return 0
+
+
 def _print(m: dict) -> None:
     print(
         f"  citation_validity={m['citation_validity_rate']:.2%}  "
@@ -213,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_regression()
     if cmd == "doctor":
         return cmd_doctor()
+    if cmd == "report":
+        return cmd_report(argv[1:])
     print(f"unknown command: {cmd}", file=sys.stderr)
     return 2
 

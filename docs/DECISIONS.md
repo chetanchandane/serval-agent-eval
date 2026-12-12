@@ -129,3 +129,36 @@ that ids and personas are consistent. Verified: `uv run pytest -m unit` passes (
 Scope note: fixtures drop the temp file == test pattern concern; nothing here needs a network or a
 Serval instance. Action and should-escalate classes are added in M4, adversarial in M7.
 
+
+## 2026-12-11: M8 scorecard (accepted)
+
+A one-file, self-contained HTML Scorecard is now built from a committed run JSON. serval-eval
+report writes report/scorecard.html with no network, no build step, and no CDN reference, so it
+publishes to GitHub Pages unchanged. It carries a headline metric row, metric-vs-baseline bars with
+the gate line, per-class pass rates, failure clusters, a run-to-run trend, and a Replay view that
+renders each request as a chat with citation chips and a decision badge. The file is gitignored
+because it is a generated artifact; scripts/render_hero.py and the CLI regenerate it
+deterministically. Acceptance tests in tests/test_report.py assert the file is self-contained
+(no http/https, no script src, no stylesheet link) and that every panel is present.
+
+## 2026-12-11: README hero GIF (accepted)
+
+The README hero is an animated GIF at docs/hero.gif, assembled from 96 static HTML frames that
+src/serval_eval/hero.py renders server-side. Each frame is a pure function of its index, and the
+page carries no client script, so a headless-Chrome screenshot pass is byte-stable. The animation
+tells one story in order: the metric cards fill in, the gate check runs, a skill regression drops
+citation validity from 100% to 96.67%, and the gate fails. Frame 80 is the designed slide; it shows
+the metric cards and the gate console side by side, so a still frame alone reads as a harness that
+caught a real regression. Pipeline: uv run python scripts/render_hero.py. Tests in
+tests/test_hero.py pin determinism and each phase boundary.
+
+Deliberate choice: the GIF uses the real numbers and the real gate, not a fabricated demo. The
+96.67% and the 98% floor are the same values the committed runs produced.
+
+## 2026-12-11: hero.py rewritten to server-rendered static frames (accepted)
+
+The first draft of hero.py embedded a JavaScript twin of the card renderer inside a percent
+formatted Python template, and the nested escaping broke the module with a SyntaxError. It was
+rewritten so Python renders every frame as a complete static document and the browser only paints
+it. This removes the escaping tangle, keeps the frames deterministic, and drops the script tag from
+the page entirely.

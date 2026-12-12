@@ -5,6 +5,8 @@ Serval's public REST API and MCP server. It runs a suite of synthetic employee r
 agent and scores whether the agent **resolved or escalated correctly, grounded every claim in a
 cited source, used an approved action, and respected policy**.
 
+![A run progressing, a citation-validity regression landing, and the gate failing](docs/hero.gif)
+
 Built and demonstrated on a **mock transport** that mirrors Serval's documented API shapes, because
 no Serval instance is available. `live` mode is written to the documented shapes but is not tested
 against a real tenant.
@@ -63,6 +65,7 @@ uv run serval-eval run --agent live          # run the suite against a real LLM 
 uv run serval-eval run --agent live --judge  # also score faithfulness and relevance
 uv run serval-eval gate                      # apply eval/gate.json to the newest artifact
 uv run serval-eval regression                # broken-skill demo; shows the gate failing
+uv run serval-eval report                    # build the self-contained HTML scorecard
 ~~~
 
 The judge is a different model from the agent (`LLM_JUDGE_MODEL`), so the judge never grades its
