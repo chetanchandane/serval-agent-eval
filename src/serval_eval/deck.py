@@ -168,7 +168,9 @@ def render_deck(run: dict, *, golden_dir: Path | None = None) -> str:
             "Serval Agent Eval",
             "<h1>An open, CI-gated evaluation harness for Serval's Help Desk Agent</h1>"
             '<p class="lede">Measured over a Serval-shaped REST surface. No Serval instance '
-            "required.</p>",
+            "required.</p>"
+            '<p class="body dim">Independent portfolio project. Not affiliated with or endorsed '
+            "by Serval.</p>",
             notes="Open with the one line: this is the open equivalent of Simulations.",
             progress=11,
         )

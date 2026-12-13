@@ -5,6 +5,11 @@ REST surface. It runs a suite of synthetic employee requests through the agent a
 the agent **resolved or escalated correctly, grounded every claim in a cited source, used an approved
 action, and respected policy**.
 
+> **Independent project.** Not affiliated with, endorsed by, or sponsored by Serval. Built
+> independently as a public portfolio project. Serval and its product names are trademarks of their
+> respective owner, used here only to describe what this harness targets. No Serval code, data, or
+> internal API is used; the harness runs entirely on synthetic fixtures over a mock transport.
+
 ![A run progressing, a citation-validity regression landing, and the gate failing](docs/hero.gif)
 
 **[Live scorecard](https://chetanchandane.github.io/serval-agent-eval/)** &middot; one self-contained
