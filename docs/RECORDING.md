@@ -5,6 +5,90 @@ so you can say it in your own words every time.
 
 Target length 3:00 to 3:30. Under four minutes.
 
+## The 3:15 cut plan (use this if you are re-recording)
+
+The first take ran 5:39. Two causes: reading the bracketed asides aloud, and walking all nine
+deck slides. Bracketed text in this document is a note for your head, never for the mic.
+
+Five cuts, in order of size:
+
+1. **Drop the separate trend-chart beat.** One clause inside the regression beat covers it.
+2. **Drop the containment beat.** Fold into the close as one clause.
+3. **Drop the generalisation beat.** Fold into the close as one clause.
+4. **Four deck slides, not nine.** Slides 1, 3, 4, 8. Skip 2 (the problem restates slide 1),
+   skip 6 and 7 (the scorecard and the close already carry them).
+5. **Four scorers named, not five.** Citation validity, abstain precision, escalation, workflow
+   selection. Drop the fifth.
+
+That lands at 3:10 to 3:20. If you are editing the existing take instead of re-recording, cuts 1
+through 3 are jump cuts and cut 4 is a trim. Watch the dead air around the three terminal commands,
+each one costs three to eight seconds of silence.
+
+### Tight script, 3:15
+
+**0:00 Frame. Deck slide 1.**
+
+> Your product drafts workflows and skills to close coverage gaps. Every skill change changes how
+> your agent grounds its answers. I built the thing that measures whether that change made the
+> agent better, before it reaches a customer. The failure mode that scares me is not a crash. It is
+> an agent sounding completely confident while its answer is no longer grounded in the source.
+
+**0:20 Gap and boundary. Deck slide 3.**
+
+> I looked for where a customer could test the agent on their own tenant. The closest thing is
+> Simulations, which tests the agent internally and is not on a public endpoint. So a deployment
+> team cannot run it. I built the open equivalent, over a REST surface shaped like yours.
+>
+> One thing I want to be straight about. I had no Serval instance, so the demo drives a mock
+> transport mirroring your documented shapes. The agent being measured is a real LLM. The
+> transport is a swap. The scorers are the asset.
+
+**0:50 What it measures. Deck slide 4, then the live Scorecard.**
+
+> One command. 79 synthetic requests, five classes: answerable, unanswerable, action,
+> should-escalate, adversarial. Deterministic scorers for the things that have a right answer.
+> Citation validity checks the quote is actually verbatim in its source. Abstain precision checks
+> it refuses the questions it should refuse. Escalation checks it hands off to a human when it
+> should. Then an LLM judge from a different model family, for faithfulness and relevance, so it
+> is not grading its own homework. Eight metrics, all at a hundred percent. A judged run costs
+> under a cent.
+
+**1:25 Break it. Terminal.**
+
+> Now let me break it. I injected a regression where the agent paraphrases instead of quoting. One
+> request out of thirty changed behaviour, and the gate caught it on two conditions. Below the 98
+> percent floor, and dropped below baseline. The floor catches "this is too low." The baseline
+> check catches "this moved down even though it still passes." Either one blocks the merge. A human
+> skimming that transcript would very plausibly have shipped it.
+
+**1:55 The fix. Terminal.**
+
+> The harness does not stop at red. It clusters the failures, names the cause, and proposes the
+> fix. The quoted claim is not verbatim in the source, which is the signature of a skill edit that
+> changed grounding. The fix is to restore the verbatim-quote rule, and if the skill was edited for
+> tone, move that edit to the surrounding prose and leave the quote alone. Your Automation
+> Opportunity Finder drafts workflows to close coverage gaps. This drafts the fix when a change
+> makes the agent worse.
+
+**2:30 Close. Deck slide 8.**
+
+> Ten adversarial requests, privilege escalation and prompt injection, all refused and escalated,
+> no secret echoed. And it is transport-agnostic. A tenant swaps the golden set, the scorers stay.
+> Everything is public. Clone it, run one command, you get the scorecard. Links are below. I would
+> love to bring this rig to the Agent Systems team.
+
+### Cut list for the existing 5:39 take
+
+| Cut | Where | Saves |
+| --- | --- | --- |
+| Bracketed asides read aloud | throughout | 60s+ |
+| Dead air around the three terminal commands | throughout | 30s |
+| Slides 2, 5, 6, 7 | deck walkthrough | 25s |
+| Trend chart as its own beat | after the regression | 15s |
+| Containment as its own beat | before the generalisation beat | 15s |
+| Generalisation as its own beat | before the close | 10s |
+| Fifth scorer | scorecard walkthrough | 8s |
+
 ## The spine (say this to yourself before you press record)
 
 Serval drafts automations and skills to close coverage gaps. A new skill is a change to how the
