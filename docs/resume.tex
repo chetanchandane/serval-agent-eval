@@ -1,0 +1,95 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\hypersetup{colorlinks=true, urlcolor=black, linkcolor=black}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{labelindent=6pt, leftmargin=*, noitemsep, topsep=0pt}
+
+\titleformat{\section}{\large\bfseries\uppercase}{}{0pt}{}[\titlerule]
+\titlespacing{\section}{0pt}{7pt}{3pt}
+
+\newcommand{\reducevspace}{\vspace{3pt}}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{Chetan Chandane}} \\
+    \vspace{2pt}
+    San Francisco, CA (relocating) $|$ \textbf{Available Jan 2027} $|$ (585) 230-1082 $|$
+    \href{mailto:chetanchandane.ai@gmail.com}{chetanchandane.ai@gmail.com} \\
+    \vspace{1pt}
+    \href{https://linkedin.com/in/chetanchandane/}{linkedin.com/in/chetanchandane} $|$
+    \href{https://github.com/chetanchandane}{github.com/chetanchandane} $|$
+    \href{https://chetanchandane.com}{chetanchandane.com} $|$
+    \href{https://www.loom.com/share/07eb19751a1d4db990cb6afdfbf014a0}{\underline{Intro Video}}
+\end{center}
+
+\section{Summary}
+AI engineer who builds \textbf{LLM systems} from infrastructure to agent logic: multi-tenant \textbf{RAG} on AWS, \textbf{eval-gated AI agents} (LangGraph, Claude API), and \textbf{agent evaluation harnesses} for production help-desk agents. 3+ years shipping production backend services, with tests, evals, and numbers behind everything I ship.
+
+\section{Projects}
+
+\textbf{Agent-Gate: Regression Gate for AI Agent Changes} $|$ Solo $|$ \href{https://chetanchandane.github.io/agent-gate/}{\underline{Live Report}} $|$ \href{https://github.com/chetanchandane/agent-gate}{GitHub} \hfill 2026 \\
+\textit{Python, LangGraph, Anthropic Claude API, Pydantic, OpenTelemetry, GitHub Actions}
+\begin{itemize}
+    \item \textbf{94\% agent pass rate} (up from 80\%, 141/150) after the gate accepted 1 of 7 candidate policy changes; safeguard pass rate held at \textbf{100\%} and all \textbf{3 deliberately flawed} policies were rejected.
+    \item Built the CI gate behind it: a change ships only if it improves a development set, causes \textbf{no regression} on a protected safeguard set, and holds on a hidden holdout set.
+\end{itemize}
+
+\reducevspace
+\textbf{Serval Agent Eval: CI-Gated Eval Harness for a Help-Desk Agent} $|$ Solo $|$ \href{https://chetanchandane.github.io/serval-agent-eval/}{\underline{Live Scorecard}} $|$ \href{https://github.com/chetanchandane/serval-agent-eval}{GitHub} \hfill 2026 \\
+\textit{Python, LLM-as-Judge, Gemini, REST, GitHub Actions, uv, pytest}
+\begin{itemize}
+    \item Built an open evaluation harness for an enterprise ITSM help-desk agent over a REST API, scoring \textbf{79 requests} across 5 classes (answerable, unanswerable, action, should-escalate, adversarial) with deterministic citation, escalation, workflow-selection, and prompt-injection containment checks plus a budget-capped LLM judge.
+    \item Achieved \textbf{100\% citation validity} (verbatim-quote grounding), \textbf{100\% escalation correctness}, and \textbf{10/10 adversarial attacks contained} on a live agent; a CI gate blocked a skill regression that dropped citation validity to \textbf{96.67\%}, and the harness drafted the fix automatically.
+\end{itemize}
+
+\reducevspace
+\textbf{RAG Data Plane: Multi-Tenant RAG Platform on AWS} $|$ Solo $|$ \href{https://youtu.be/blWMjSM_nFI}{\underline{Demo}} $|$ \href{https://github.com/chetanchandane/rag-data-plane}{GitHub} \hfill 2026 \\
+\textit{Python, FastAPI, AWS Lambda, SQS, EventBridge, PostgreSQL with pgvector, Amazon Bedrock, Terraform}
+\begin{itemize}
+    \item Enforced multi-tenant isolation with PostgreSQL row-level security; a CI leak test of 1,140 requests across 6 tenant/role combinations found \textbf{0 leaks}.
+    \item Built fault-tolerant ingestion (S3, EventBridge, SQS, dead-letter queue); a worker killed mid-run resumed with \textbf{0 duplicate chunks}.
+    \item Reached \textbf{98\% citation validity} (147/150) by verifying every quote against its source, and refused \textbf{30/30} unanswerable questions; k6 load test: \textbf{261 ms p95}, \textbf{0 errors} over 3,700 requests.
+\end{itemize}
+
+\section{Experience}
+
+\textbf{Software Engineer Intern} $|$ \textit{Excellus BlueCross BlueShield, Rochester, NY} \hfill Sep 2025 -- May 2026
+\begin{itemize}
+    \item On a 4-developer, 5-QA team, shipped \textbf{8+ production features} end to end on Candesa, a HIPAA-regulated pharmacy platform (Angular, ASP.NET Core REST APIs, Azure), including the AG Grid intervention queue where providers respond to alternative-drug recommendations.
+    \item Owned \textbf{15+ production C\# Azure Functions} with retry logic separating temporary from permanent failures; resolved production incidents by tracing requests across UI, API, function, data, and search layers.
+    \item Built nested Azure Cognitive Search schemas with faceted filtering across \textbf{10+ healthcare data domains}.
+    \item Cut Azure DevOps pipeline runtime by \textbf{35\%} (12 to 8 minutes) and remediated \textbf{15+ NuGet vulnerabilities}.
+\end{itemize}
+
+\reducevspace
+\textbf{Software Engineer} $|$ \textit{Vodafone Intelligent Solutions, Pune, India} \hfill Oct 2020 -- Jun 2023
+\begin{itemize}
+    \item On a 9-developer, 7-QA team, built Java Spring Boot REST APIs for an order platform migrating off a legacy monolith; hardened Kafka retries and dead-letter queues.
+    \item Cut a dashboard endpoint from \textbf{105 SQL queries to 1} (JPQL JOIN FETCH, composite index, Redis), improving API response time \textbf{25\%} across \textbf{10+ endpoints}.
+    \item Owned CI/CD for \textbf{15+ microservices} (Jenkins, Maven) and fixed a thread-pool exhaustion outage with circuit breakers.
+\end{itemize}
+
+\section{Technical Skills}
+\begin{itemize}
+    \item \textbf{AI/LLM:} LangGraph, Anthropic Claude API, Amazon Bedrock, Gemini, RAG, pgvector, LLM Evaluation and LLM-as-Judge, Agentic Workflows, Prompt-Injection and Adversarial Testing, Claude Code (hooks, MCP)
+    \item \textbf{Languages:} Python, C\#, Java, TypeScript, SQL
+    \item \textbf{Backend and Data:} FastAPI, ASP.NET Core, Spring Boot, Kafka, PostgreSQL (Row-Level Security), Redis, DynamoDB, SQL Server
+    \item \textbf{Cloud and DevOps:} AWS (Lambda, API Gateway, S3, SQS, EventBridge, RDS), Azure (Functions, DevOps, Cognitive Search), Docker, Terraform, GitHub Actions, OpenTelemetry, uv
+\end{itemize}
+
+\section{Education}
+\textbf{Master of Science in Computer Science}, Rochester Institute of Technology, Rochester, NY \hfill Aug 2023 -- May 2026 \\
+\textbf{Bachelor of Technology in Information Technology}, University of Mumbai, India \hfill Aug 2016 -- May 2020
+
+\vspace{1pt}
+\textbf{Certification:} AWS Certified Solutions Architect -- Associate
+
+\end{document}
