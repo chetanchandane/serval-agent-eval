@@ -299,6 +299,7 @@ def render_deck(run: dict, *, golden_dir: Path | None = None) -> str:
             "<h2>Repo and live Scorecard</h2>"
             '<p class="body">github.com/chetanchandane/serval-agent-eval</p>'
             '<p class="body">chetanchandane.github.io/serval-agent-eval</p>'
+            '<p class="body">youtu.be/3tMilsLDzTM</p>'
             '<p class="body">One command a reviewer can run: uv run serval-eval run --agent live '
             "--judge</p>",
             notes="End on the repo and the live dashboard.",

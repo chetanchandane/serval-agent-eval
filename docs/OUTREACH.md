@@ -100,4 +100,4 @@ Systems team.
 
 - Repo: https://github.com/chetanchandane/serval-agent-eval
 - Live Scorecard: https://chetanchandane.github.io/serval-agent-eval/
-- Video: to be recorded on day four.
+- Video: https://youtu.be/3tMilsLDzTM
