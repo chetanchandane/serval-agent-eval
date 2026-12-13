@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serval Agent Eval — Deck</title>
+<style>
+:root{--bg:#0f1216;--panel:#171c22;--panel-alt:#1e242c;--ink:#e8ecf1;--muted:#8b96a5;--line:#2a323c;--pass:#3fb950;--fail:#f85149;--warn:#d29922;--accent:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.deck{height:100vh;width:100vw;position:relative}
+.slide{position:absolute;inset:0;padding:7vh 8vw;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(30px,4.4vw,54px);font-weight:680;letter-spacing:-.02em;line-height:1.08;margin-bottom:18px}
+h2{font-size:clamp(24px,3vw,38px);font-weight:660;letter-spacing:-.015em;line-height:1.12;margin-bottom:18px}
+p.lede{font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:60ch}
+p.body{font-size:clamp(15px,1.4vw,19px);color:var(--ink);max-width:62ch;margin-bottom:12px}
+p.body.dim{color:var(--muted)}
+ul.points{list-style:none;max-width:64ch}
+ul.points li{position:relative;padding-left:26px;margin-bottom:13px;font-size:clamp(15px,1.4vw,18px)}
+ul.points li:before{content:'';position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+ul.points li.ok:before{background:var(--pass)}
+ul.points li.bad:before{background:var(--fail)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:170px;flex:1}
+.card .label{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.card .value{font-size:clamp(26px,3vw,40px);font-weight:680;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card .value.pass{color:var(--pass)}.card .value.fail{color:var(--fail)}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:20px;margin-left:8px;vertical-align:middle}
+.badge.pass{background:rgba(63,185,80,.15);color:var(--pass)}
+.badge.fail{background:rgba(248,81,73,.16);color:var(--fail)}
+.callout{margin-top:22px;background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.4);border-radius:12px;padding:16px 20px;color:var(--fail);font-weight:600;font-size:clamp(15px,1.5vw,19px)}
+.callout.ok{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.4);color:var(--pass)}
+.foot{position:absolute;left:8vw;right:8vw;bottom:3.4vh;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+.foot .nav{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}
+.dot.active{background:var(--accent)}
+.notes{position:absolute;left:8vw;right:8vw;bottom:7.2vh;font-size:13px;color:var(--muted);font-style:italic}
+.progress{position:absolute;top:0;left:0;height:3px;background:var(--accent);transition:width .2s}
+code{background:var(--panel-alt);padding:1px 7px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em}
+.two{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.two>div{flex:1;min-width:280px}
+.big{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big.fail{color:var(--fail)}.big.pass{color:var(--pass)}
+.arrow{color:var(--muted);font-size:clamp(24px,3vw,40px);margin:0 12px}
+</style>
+</head>
+<body>
+<!--SLIDES--><script>
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
+var idx=0;
+function show(n){idx=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s){s.classList.toggle('active',+s.dataset.i===idx);});dots.forEach(function(d){d.classList.toggle('active',+d.dataset.i===idx);});}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(idx+1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){show(idx-1);}if(e.key==='Home'){show(0);}if(e.key==='End'){show(slides.length-1);}if(e.key==='n'){document.querySelectorAll('.notes').forEach(function(x){x.style.display=x.style.display==='none'?'block':'none';});}});
+dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.i);});});
+var fromHash=parseInt((location.hash||'').replace('#',''),10);if(!isNaN(fromHash))show(fromHash-1);
+window.addEventListener('hashchange',function(){var n=parseInt((location.hash||'').replace('#',''),10);if(!isNaN(n))show(n-1);});
+var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;});document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(dx<-40)show(idx+1);if(dx>40)show(idx-1);});
+</script>
+</body>
+</html>

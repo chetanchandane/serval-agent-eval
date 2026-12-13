@@ -8,6 +8,7 @@ Commands:
   regression  run the broken-skill demo and show the gate failing
   doctor      check provider configuration without running a full suite
   report      build the self-contained HTML Scorecard from the newest run
+  deck        build the self-contained outreach deck from the newest run
   fix         draft a proposed fix from the newest run (--demo for the broken-skill demo)
 """
 
@@ -226,6 +227,27 @@ def cmd_report(argv: list[str]) -> int:
     return 0
 
 
+def cmd_deck(argv: list[str]) -> int:
+    from .deck import build_deck
+
+    results_dir = ROOT / "eval" / "results"
+    runs = [
+        p
+        for p in sorted(results_dir.glob("*.json"))
+        if p.name != "regression_demo.json"
+    ]
+    if not runs:
+        print("no runs found; run `uv run serval-eval run` first", file=sys.stderr)
+        return 1
+    run_path = Path(argv[0]) if argv else max(runs, key=lambda p: p.stat().st_mtime)
+    html = build_deck(run_path, ROOT / "eval" / "golden")
+    out = ROOT / "docs" / "deck.html"
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)}  ({len(html):,} bytes)")
+    print(f"  source run: {run_path.name}")
+    return 0
+
+
 def cmd_fix(argv: list[str]) -> int:
     """Draft a proposed fix from the newest run, or from the broken-skill demo with --demo."""
     from .fixdraft import draft_fixes, render_fix_markdown
@@ -306,6 +328,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_doctor()
     if cmd == "report":
         return cmd_report(argv[1:])
+    if cmd == "deck":
+        return cmd_deck(argv[1:])
     if cmd == "fix":
         return cmd_fix(argv[1:])
     print(f"unknown command: {cmd}", file=sys.stderr)

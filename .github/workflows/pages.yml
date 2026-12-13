@@ -25,6 +25,8 @@ jobs:
           enablement: true
       - name: Build the scorecard from the newest committed run
         run: uv run serval-eval report
+      - name: Rebuild the deck from the newest committed run
+        run: uv run serval-eval deck
       - name: Stage the site
         run: |
           mkdir -p _site
